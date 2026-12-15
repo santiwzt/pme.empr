@@ -1,7 +1,23 @@
+/* Pamela Rosales · lógica de la página */
+(function () {
+"use strict";
+
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Catálogo de cursos. Para habilitar pagos más adelante: completar "precio" y "linkPago" en cada curso.
-// Los datos viven en data/*.json. Para habilitar pagos: completar "precio" y "linkPago" en data/cursos.json.
-let CURSOS = [];
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Lee el contenido: de Firebase si está configurado, si no de /data (o de los datos incrustados en la vista previa).
+function getJSON(path) {
+  const name = path.replace(/^.*\/|\.json$/g, "");
+  const desdeArchivo = () => {
+    const embebido = window.__DATA__ && window.__DATA__[name];
+    if (embebido) return Promise.resolve(embebido);
+    return fetch(path).then(r => { if (!r.ok) throw new Error(path); return r.json(); });
+  };
+  if (window.Datos) return window.Datos.listar(name).catch(desdeArchivo);
+  return desdeArchivo();
+}
 
 // Ilustraciones de línea según el tema del curso
 const S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -14,202 +30,280 @@ const ILUSTRACIONES = {
   supervision: `<path d="M8 14h28a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H20l-7 6v-6H8a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" ${A}/><path d="M8 14h28a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H20l-7 6v-6H8a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" ${S}/><path d="M13 21h18M13 26h12" ${S}/><path d="M56 30H34a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h14l6 5v-5h2a3 3 0 0 0 3-3V33a3 3 0 0 0-3-3z" ${S}/><path d="M37 37h15M37 42h9" ${S}/>`,
   familias: `<path d="M6 30 L20 18 L34 30 V52 H6 Z" ${A}/><path d="M6 30 L20 18 L34 30 M9 28 V52 H31 V28 M17 52 V42 H23 V52" ${S}/><path d="M36 52 V30 H58 V52 M36 30 L47 22 L58 30 M47 22 V14 h6 v4 h-6" ${S}/><path d="M41 36h4M49 36h4M41 43h4M49 43h4M45 52v-5h4v5" ${S}/>`,
 };
-const ilustracion = tema => ILUSTRACIONES[tema] ? `<svg viewBox="0 0 64 64" aria-hidden="true">${ILUSTRACIONES[tema]}</svg>` : "";
 
-const grid = document.getElementById("courses-grid");
-function renderCursos(filtro) {
-  grid.innerHTML = "";
-  CURSOS.filter(c => filtro === "todos" || c.nivel === filtro).forEach(c => {
-    const el = document.createElement("article");
-    el.className = "course";
-    const pago = c.precio && c.linkPago;
-    el.innerHTML = `
-      <div class="course-cover t-${c.tema}">${ilustracion(c.tema)}<span class="lvl">${c.nivel}</span></div>
-      <div class="course-body">
-        <h3>${c.titulo}</h3>
-        <p>${c.desc}</p>
-        <div class="course-info"><span>${c.semanas} semanas</span><span>${c.modalidad}</span><span>Inicio: ${c.inicio}</span></div>
-      </div>
-      <div class="course-foot">
-        <span class="price ${pago ? "" : "soon"}">${pago ? c.precio : "Inscripción próximamente"}</span>
-        ${pago ? `<a class="btn btn-primary" href="${c.linkPago}" target="_blank" rel="noopener">Inscribirme</a>` : `<a class="btn btn-ghost" href="#contacto" data-curso="${c.titulo}">Quiero info</a>`}
-      </div>`;
-    grid.appendChild(el);
+
+/* ---------- Pantallas ---------- */
+const vistas = $$(".vista");
+const ids = vistas.map(v => v.id);
+const menu = $("#menu");
+const botonMenu = $("#abrir-menu");
+
+function cerrarMenu() {
+  menu.classList.remove("abierto");
+  botonMenu.setAttribute("aria-expanded", "false");
+  botonMenu.textContent = "Menú";
+  document.body.classList.remove("menu-abierto");
+}
+
+function mostrar(id, desdeHistorial) {
+  if (!ids.includes(id)) id = "inicio";
+  vistas.forEach(v => { v.hidden = v.id !== id; });
+  const actual = document.getElementById(id);
+  document.body.classList.toggle("final-hondo", actual.dataset.final === "honda");
+  $$("a[href^='#']", menu).forEach(a => {
+    if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
-}
-const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const getJSON = path => fetch(path).then(r => { if (!r.ok) throw new Error(path); return r.json(); });
-
-getJSON("data/cursos.json")
-  .then(d => { CURSOS = d; renderCursos("todos"); })
-  .catch(() => { grid.innerHTML = '<p class="load-error">No se pudieron cargar los cursos. Si abriste el archivo directo, usá un servidor local (ver README).</p>'; });
-
-const playIcon = s => `<span class="play" aria-hidden="true"><svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#12324a"/></svg></span>`;
-getJSON("data/videos.json").then(vs => {
-  if (!vs.length) return;
-  const link = v => v.url ? `href="${esc(v.url)}" target="_blank" rel="noopener"` : 'href="#videos"';
-  const [first, ...rest] = vs;
-  document.getElementById("video-grid").innerHTML = `
-    <a class="video video-feature" ${link(first)}>
-      <div class="thumb">${playIcon(22)}<span class="dur">${esc(first.duracion)}</span></div>
-      <h3>${esc(first.titulo)}</h3><p>${esc(first.desc)}</p>
-    </a>
-    <div class="video-list">${rest.map(v => `
-      <a class="video small" ${link(v)}>
-        <div class="thumb">${playIcon(16)}<span class="dur">${esc(v.duracion)}</span></div>
-        <div><h3>${esc(v.titulo)}</h3><p>${esc(v.desc)}</p></div>
-      </a>`).join("")}</div>`;
-}).catch(() => {});
-
-getJSON("data/encuentros.json").then(es => {
-  if (!es.length) return;
-  document.getElementById("agenda-list").innerHTML = es.map(e => `
-    <li><div class="date"><b>${esc(e.dia)}</b><small>${esc(e.mes)}</small></div><div><strong>${esc(e.titulo)}</strong><span>${esc(e.detalle)}</span></div></li>`).join("");
-  const f = es[0], d = document.getElementById("hero-meet-date"), t = document.getElementById("hero-meet-text");
-  if (d) d.innerHTML = `<b>${esc(f.dia)}</b><small>${esc(f.mes)}</small>`;
-  if (t) t.innerHTML = `<small class="fc-label">${esc(f.etiqueta || "Próximo encuentro")}</small><strong>${esc(f.tarjetaInicio || f.titulo)}</strong>`;
-}).catch(() => {});
-
-getJSON("data/contacto.json").then(c => {
-  if (c.email) document.getElementById("c-mail").textContent = c.email;
-  if (c.whatsapp) {
-    document.getElementById("c-wa").textContent = c.whatsapp;
-    document.querySelector(".wa-float").href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "");
+  document.title = id === "inicio" ? "Pamela Rosales · Psicopedagoga · Clases, cursos y supervisión" : actual.dataset.nombre + " · Pamela Rosales";
+  cerrarMenu();
+  scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+  if (!desdeHistorial) {
+    try { history.pushState({ view: id }, "", location.pathname + location.search); } catch (e) {}
   }
-  if (c.instagram) document.getElementById("c-ig").textContent = c.instagram;
-}).catch(() => {});
-
-document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-  renderCursos(b.dataset.filter);
-}));
-grid.addEventListener("click", e => {
-  const a = e.target.closest("[data-curso]");
-  if (!a) return;
-  document.getElementById("f-topic").value = "Cursos";
-  const msg = document.getElementById("f-msg");
-  if (!msg.value) msg.value = `Hola Pamela, me interesa el curso "${a.dataset.curso}".`;
-});
-
-// Navegación por pantallas
-const views = [...document.querySelectorAll(".view")];
-views.forEach((v, i) => {
-  if (v.id === "inicio") return;
-  const prev = views[i - 1], next = views[i + 1];
-  const pager = document.createElement("div");
-  pager.className = "pager";
-  pager.innerHTML = (prev ? `<a class="prev" href="#${prev.id}"><small>← Anterior</small><strong>${prev.dataset.name}</strong></a>` : "") +
-    (next ? `<a class="next" href="#${next.id}"><small>Siguiente →</small><strong>${next.dataset.name}</strong></a>` : `<a class="next" href="#inicio"><small>Volver al inicio</small><strong>Inicio</strong></a>`);
-  const holder = document.createElement("div");
-  holder.className = "pager-wrap";
-  holder.appendChild(pager);
-  v.appendChild(holder);
-});
-function show(id, animate) {
-  const target = views.find(v => v.id === id) || views[0];
-  views.forEach(v => { v.hidden = v !== target; v.classList.remove("entering"); });
-  if (animate) { void target.offsetWidth; target.classList.add("entering"); }
-  if (target.id === "inicio") runCounters();
-  document.querySelectorAll(".nav a, .tabbar a").forEach(a => { if (a.getAttribute("href") === "#" + target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  window.scrollTo(0, 0);
+  const titulo = $("h1", actual);
+  if (titulo && desdeHistorial !== "carga") { titulo.setAttribute("tabindex", "-1"); titulo.focus({ preventScroll: true }); }
 }
+
 document.addEventListener("click", e => {
-  const a = e.target.closest('a[href^="#"]');
+  const a = e.target.closest("a[href^='#']");
   if (!a) return;
   const id = a.getAttribute("href").slice(1);
-  if (!views.some(v => v.id === id)) return;
+  if (!ids.includes(id)) return;
   e.preventDefault();
-  // La dirección queda siempre limpia, así un link copiado abre en el inicio
-  try { history.pushState({ view: id }, "", location.pathname + location.search); } catch (err) {}
-  show(id, true);
+  if (a.dataset.tema) elegirTema(a.dataset.tema);
+  if (a.dataset.curso) {
+    elegirTema("Cursos");
+    const m = $("#f-mensaje");
+    if (m && !m.value) m.value = "Hola Pamela, quiero información sobre el curso \"" + a.dataset.curso + "\".";
+  }
+  mostrar(id);
 });
-addEventListener("popstate", e => show((e.state && e.state.view) || "inicio", true));
-try { history.replaceState({ view: "inicio" }, "", location.pathname + location.search); } catch (err) {}
-show("inicio", false);
 
-// Contadores del inicio
-function runCounters() {
-  document.querySelectorAll("[data-count]").forEach(el => {
-    const end = +el.dataset.count, pre = el.dataset.prefix || "";
-    if (reduceMotion) { el.textContent = pre + end; return; }
-    const t0 = performance.now(), dur = 1200;
-    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(end * e); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
+addEventListener("popstate", e => mostrar((e.state && e.state.view) || "inicio", true));
+try { history.replaceState({ view: "inicio" }, "", location.pathname + location.search); } catch (e) {}
+mostrar("inicio", "carga");
+
+/* Anterior / siguiente al pie de cada pantalla */
+const recorrido = vistas.filter(v => !v.hasAttribute("data-aparte"));
+recorrido.forEach((v, i) => {
+  if (v.id === "inicio") return;
+  const ant = recorrido[i - 1], sig = recorrido[i + 1];
+  const nav = document.createElement("nav");
+  nav.className = "paso ancho";
+  nav.setAttribute("aria-label", "Otras secciones");
+  nav.innerHTML =
+    `<a href="#${ant.id}"><small>Anterior</small><b>${esc(ant.dataset.nombre)}</b></a>` +
+    (sig
+      ? `<a class="siguiente" href="#${sig.id}"><small>Siguiente</small><b>${esc(sig.dataset.nombre)}</b></a>`
+      : `<a class="siguiente" href="#inicio"><small>Terminaste el recorrido</small><b>Volver al inicio</b></a>`);
+  v.appendChild(nav);
+});
+
+/* Cabecera y menú */
+const cabecera = $("#cabecera");
+const marcarBorde = () => cabecera.classList.toggle("con-borde", scrollY > 8);
+addEventListener("scroll", marcarBorde, { passive: true });
+marcarBorde();
+
+botonMenu.addEventListener("click", () => {
+  const abierto = !menu.classList.contains("abierto");
+  menu.classList.toggle("abierto", abierto);
+  botonMenu.setAttribute("aria-expanded", String(abierto));
+  botonMenu.textContent = abierto ? "Cerrar" : "Menú";
+  document.body.classList.toggle("menu-abierto", abierto);
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); botonMenu.focus(); } });
+
+/* ---------- Formulario: elegir tema ---------- */
+function elegirTema(tema) {
+  const sel = $("#f-tema");
+  if (!sel) return;
+  const op = [...sel.options].find(o => o.text === tema || o.text.startsWith(tema));
+  if (op) sel.value = op.value;
 }
 
-// Sombra del encabezado al hacer scroll
-addEventListener("scroll", () => document.querySelector(".top").classList.toggle("scrolled", scrollY > 8), { passive: true });
+function errorCarga(cont, que) {
+  if (cont) cont.innerHTML = `<p class="error-carga">No se pudieron cargar ${que}. Recargá la página para intentar de nuevo.</p>`;
+}
 
-// Menú móvil
-const menuBtn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
-menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
-nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+/* ---------- Fechas ---------- */
+const fechaCorta = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "short", timeZone: "UTC" });
+const diaSemana = new Intl.DateTimeFormat("es-AR", { weekday: "long", timeZone: "UTC" });
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const partes = iso => {
+  const d = new Date(iso + "T12:00:00Z");
+  const [dia, mes] = fechaCorta.format(d).replace(".", "").split(" ").filter(Boolean);
+  return { d, dia, mes: mes.replace(".", ""), semana: mayus(diaSemana.format(d)) };
+};
+const detalle = e => {
+  const p = partes(e.fecha);
+  const lugar = e.modalidad === "Presencial" && e.lugar ? `Presencial en ${e.lugar}` : e.modalidad;
+  return `${p.semana}, ${e.hora}. ${lugar}. ${e.costo}.`;
+};
 
-// Copiar datos de contacto
-document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
-  const el = document.getElementById(btn.dataset.copy);
-  const done = () => { btn.textContent = "Copiado"; setTimeout(() => btn.textContent = "Copiar", 1600); };
-  try {
-    navigator.clipboard.writeText(el.textContent).then(done, () => selectText(el));
-  } catch (e) { selectText(el); }
+$$(".filtro button").forEach(b => b.addEventListener("click", () => {
+  $$(".filtro button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const n = b.dataset.nivel;
+  $$("#lista-cursos .curso").forEach(f => { f.hidden = n !== "todos" && f.dataset.nivel !== n; });
 }));
-function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 
-// Formulario (vista previa: todavía no envía)
-document.getElementById("contact-form").addEventListener("submit", e => {
+function cargarContenido() {
+  /* ---------- Cursos ---------- */
+  getJSON("data/cursos.json").then(cursos => {
+    const lista = $("#lista-cursos");
+    const cant = $("#cantidad-cursos");
+    if (cant) cant.textContent = cursos.length;
+    lista.innerHTML = cursos.map(c => {
+      const pago = c.precio && c.linkPago;
+      const cierre = pago
+        ? `<p class="precio">${esc(c.precio)}</p><a class="boton" href="${esc(c.linkPago)}" target="_blank" rel="noopener">Inscribirme</a>`
+        : `<p class="estado">Inscripción próximamente</p><a class="enlace" href="#contacto" data-curso="${esc(c.titulo)}">Quiero información</a>`;
+      return `<article class="fila curso" data-nivel="${esc(c.nivel)}">
+        <div class="dibujo" aria-hidden="true"><svg viewBox="0 0 64 64">${ILUSTRACIONES[c.tema] || ""}</svg></div>
+        <div><h2>${esc(c.titulo)}</h2><p>${esc(c.desc)}</p></div>
+        <dl class="datos">
+          <div><dt>Nivel</dt><dd>${esc(c.nivel)}</dd></div>
+          <div><dt>Duración</dt><dd>${esc(c.semanas)} semanas</dd></div>
+          <div><dt>Modalidad</dt><dd>${esc(c.modalidad)}</dd></div>
+          <div><dt>Inicio</dt><dd>${esc(c.inicio)}</dd></div>
+        </dl>
+        <div class="cierre">${cierre}</div>
+      </article>`;
+    }).join("");
+
+    const activo = $(".filtro [aria-pressed='true']");
+    if (activo) activo.click();
+  }).catch(() => errorCarga($("#lista-cursos"), "los cursos"));
+
+  /* ---------- Encuentros ---------- */
+  getJSON("data/encuentros.json").then(lista => {
+    window.Sitio.encuentros = lista;
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const futuros = lista.filter(e => partes(e.fecha).d >= hoy);
+    const es = futuros;
+    const [primero, ...resto] = es;
+
+    const prox = $("#proximo");
+    if (prox && !primero) {
+      $(".proximo-fecha", prox).textContent = "Pronto";
+      $(".proximo-titulo", prox).textContent = "Estoy armando las próximas fechas";
+      $(".proximo-detalle", prox).textContent = "Escribime y te aviso apenas abra el próximo encuentro.";
+      prox.dataset.encuentro = "";
+      const btn = $(".boton", prox); if (btn) btn.textContent = "Quiero que me avises";
+    }
+    if (prox && primero) {
+      const p = partes(primero.fecha);
+      $(".proximo-fecha", prox).textContent = `${p.dia} ${p.mes}`;
+      $(".proximo-titulo", prox).textContent = primero.titulo;
+      $(".proximo-detalle", prox).textContent = detalle(primero);
+      prox.dataset.encuentro = primero.id || "";
+    }
+
+    const desp = $("#despues");
+    if (desp) desp.innerHTML = resto.slice(0, 2).map(e => {
+      const p = partes(e.fecha);
+      return `<li><span class="dia"><b>${esc(p.dia)}</b><small>${esc(p.mes)}</small></span><span><strong>${esc(e.titulo)}</strong><small>${esc(detalle(e))}</small></span></li>`;
+    }).join("");
+
+    const ag = $("#agenda");
+    if (ag && !es.length) ag.innerHTML = `<li class="sin-fechas"><span><strong>Todavía no hay fechas nuevas</strong><small>Escribime desde Contacto y te aviso cuando abra el próximo encuentro.</small></span></li>`;
+    else if (ag) ag.innerHTML = es.map(e => {
+      const p = partes(e.fecha);
+      return `<li data-encuentro="${esc(e.id || "")}"><span class="dia"><b>${esc(p.dia)}</b><small>${esc(p.mes)}</small></span><span><strong>${esc(e.titulo)}</strong><small>${esc(detalle(e))}</small></span></li>`;
+    }).join("");
+    document.dispatchEvent(new CustomEvent("encuentros-listos"));
+  }).catch(() => errorCarga($("#agenda"), "los encuentros"));
+
+  /* ---------- Videos ---------- */
+  getJSON("data/videos.json").then(vs => {
+    $("#videos-grilla").innerHTML = vs.map(v => {
+      const tag = v.url ? `a href="${esc(v.url)}" target="_blank" rel="noopener"` : "div";
+      const cierre = v.url ? "a" : "div";
+      return `<article class="video">
+        <${tag} class="pantalla"${v.url ? ` aria-label="Ver ${esc(v.titulo)}"` : ""}>
+          <span class="reproducir" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="duracion">${esc(v.duracion)}</span>
+        </${cierre}>
+        <h2>${esc(v.titulo)}</h2>
+        <p>${esc(v.desc)}${v.url ? "" : " Disponible pronto."}</p>
+      </article>`;
+    }).join("");
+  }).catch(() => errorCarga($("#videos-grilla"), "los videos"));
+
+  /* ---------- Contacto ---------- */
+  getJSON("data/contacto.json").then(c => {
+    contacto = c || {};
+    if (c.email) $("#c-email").textContent = c.email;
+    if (c.whatsapp) {
+      $("#c-whatsapp").textContent = c.whatsapp;
+      $("#whatsapp").href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "");
+    }
+    if (c.instagram) $("#c-instagram").textContent = c.instagram;
+  }).catch(() => {});
+}
+let contacto = {};
+window.Sitio = { mostrar, cargarContenido, encuentros: [], partes, detalle, esc };
+(window.Datos ? window.Datos.listo.catch(() => {}) : Promise.resolve()).then(cargarContenido);
+
+$$(".copiar").forEach(b => b.addEventListener("click", () => {
+  const el = document.getElementById(b.dataset.copiar);
+  const texto = el.textContent.trim();
+  const listo = () => { b.textContent = "Copiado"; setTimeout(() => { b.textContent = "Copiar"; }, 1800); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texto).then(listo, () => seleccionar(el));
+  } else seleccionar(el);
+}));
+function seleccionar(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+/* ---------- Formulario ---------- */
+const form = $("#formulario");
+const aviso = $("#aviso");
+form.addEventListener("submit", e => {
   e.preventDefault();
-  const note = document.getElementById("form-note");
-  const name = document.getElementById("f-name").value.trim();
-  const mail = document.getElementById("f-mail").value.trim();
-  if (!name || !/^\S+@\S+\.\S+$/.test(mail)) { note.textContent = "Completá tu nombre y un email válido para continuar."; return; }
-  note.textContent = `Gracias, ${name}. En esta vista previa el formulario todavía no envía mensajes; en la versión final le llegará a Pamela por email.`;
+  const nombre = $("#f-nombre"), email = $("#f-email");
+  [nombre, email].forEach(i => i.removeAttribute("aria-invalid"));
+  if (!nombre.value.trim()) {
+    nombre.setAttribute("aria-invalid", "true"); nombre.focus();
+    aviso.textContent = "Escribí tu nombre para que sepa a quién responder."; aviso.dataset.tipo = "error"; return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    email.setAttribute("aria-invalid", "true"); email.focus();
+    aviso.textContent = "Revisá el email: tiene que tener la forma nombre@dominio.com."; aviso.dataset.tipo = "error"; return;
+  }
+  aviso.dataset.tipo = "ok";
+  const nom = nombre.value.trim();
+  const texto = [
+    "Hola Pamela, soy " + nom + " (" + $("#f-profesion").value + ").",
+    "Me interesa: " + $("#f-tema").value + ".",
+    $("#f-mensaje").value.trim(),
+    "Mi email: " + email.value.trim()
+  ].filter(Boolean).join("\n");
+  const wa = (contacto.whatsapp || "").replace(/\D/g, "");
+  const asunto = "Consulta desde la web: " + $("#f-tema").value;
+  const listo = $("#mensaje-listo");
+  $("#mensaje-texto").textContent = texto;
+  const aWa = $("#enviar-wa"), aMail = $("#enviar-mail");
+  aWa.hidden = !wa;
+  if (wa) aWa.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(texto);
+  aMail.hidden = !contacto.email;
+  if (contacto.email) aMail.href = "mailto:" + contacto.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(texto);
+  listo.hidden = false;
+  aviso.textContent = "Listo, " + nom.split(" ")[0] + ". Elegí por dónde mandarlo.";
+  listo.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
 });
 
-// Ilustración del mar en el inicio
-(function () {
-  const cv = document.getElementById("seascape"); if (!cv) return;
-  const ctx = cv.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, t = 0;
-  const layers = [
-    { y: 0.50, amp: 7, len: 140, speed: 0.6, color: "#8fd0cf" },
-    { y: 0.58, amp: 9, len: 180, speed: -0.45, color: "#4fb0b8" },
-    { y: 0.67, amp: 10, len: 220, speed: 0.35, color: "#2a8fa8" },
-    { y: 0.77, amp: 12, len: 260, speed: -0.28, color: "#1f6f8b" },
-    { y: 0.88, amp: 12, len: 300, speed: 0.2, color: "#12506b" },
-  ];
-  const fish = Array.from({ length: 5 }, (_, i) => ({ x: Math.random(), y: 0.62 + i * 0.06, s: 0.0006 + Math.random() * 0.0008, dir: i % 2 ? -1 : 1 }));
-  function size() { const r = cv.getBoundingClientRect(); const d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-  function draw() {
-    const sky = ctx.createLinearGradient(0, 0, 0, H * 0.5);
-    sky.addColorStop(0, "#fbe9cf"); sky.addColorStop(1, "#cfe9e6");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-    // sol
-    const sx = W * 0.5, sy = H * 0.36, sr = W * 0.17;
-    const glow = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 2.4);
-    glow.addColorStop(0, "rgba(242, 160, 120, 0.45)"); glow.addColorStop(1, "rgba(242, 160, 120, 0)");
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#f2a078"; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
-    // olas
-    layers.forEach((L, i) => {
-      ctx.fillStyle = L.color; ctx.beginPath(); ctx.moveTo(0, H);
-      for (let x = 0; x <= W + 4; x += 4) ctx.lineTo(x, H * L.y + Math.sin((x / L.len) * Math.PI * 2 + t * L.speed) * L.amp + Math.sin(x / 47 + t * 0.7) * 2);
-      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
-      // peces entre capas
-      [].filter(f => Math.abs(f.y - L.y) < 0.03 && i > 1).forEach(f => {
-        const fx = ((f.x * W) % (W + 40)) - 20, fy = H * (f.y + 0.03);
-        ctx.fillStyle = "rgba(255, 250, 241, 0.75)";
-        ctx.beginPath(); ctx.ellipse(fx, fy, 7, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(fx - 6 * f.dir, fy); ctx.lineTo(fx - 11 * f.dir, fy - 4); ctx.lineTo(fx - 11 * f.dir, fy + 4); ctx.fill();
-      });
-    });
-  }
-  function tick() {
-    t += 0.008;
-    fish.forEach(f => { f.x += f.s * f.dir; if (f.x > 1.1) f.x = -0.1; if (f.x < -0.1) f.x = 1.1; });
-    draw(); requestAnimationFrame(tick);
-  }
-  size(); addEventListener("resize", () => { size(); if (reduce) draw(); });
-  reduce ? draw() : tick();
+const copiarMsg = $("#copiar-mensaje");
+if (copiarMsg) copiarMsg.addEventListener("click", () => {
+  const el = $("#mensaje-texto");
+  const ok = () => { copiarMsg.textContent = "Copiado"; setTimeout(() => { copiarMsg.textContent = "Copiar mensaje"; }, 1800); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.textContent).then(ok, () => seleccionar(el));
+  else seleccionar(el);
+});
+
+const anio = $("#anio");
+if (anio) anio.textContent = new Date().getFullYear();
+
 })();
