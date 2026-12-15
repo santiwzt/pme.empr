@@ -50,7 +50,7 @@ function mostrar(id, desdeHistorial) {
   vistas.forEach(v => { v.hidden = v.id !== id; });
   const actual = document.getElementById(id);
   document.body.classList.toggle("final-hondo", actual.dataset.final === "honda");
-  $$("a[href^='#']", menu).forEach(a => {
+  $$("#menu a[href^='#'], #tabbar a[href^='#']").forEach(a => {
     if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
