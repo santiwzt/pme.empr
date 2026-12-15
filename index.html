@@ -3,21 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Pamela Rosales: clases, cursos, reuniones y videos para psicopedagogas, psicólogos y docentes.">
-<link rel="icon" href="logo/icono-claro.svg" type="image/svg+xml">
-<title>Pamela Rosales</title>
+<title>Pamela Rosales · Psicopedagoga · Clases, cursos y supervisión</title>
+<meta name="description" content="Pamela Rosales, psicopedagoga. Clases, cursos y supervisión para psicopedagogas, psicólogos y docentes, online y presencial.">
+<link rel="canonical" href="https://santiwzt.github.io/pme.empr/">
+<meta name="theme-color" content="#0d2c3f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Pamela Rosales">
+<meta property="og:url" content="https://santiwzt.github.io/pme.empr/">
+<meta property="og:title" content="Pamela Rosales · Formación para quienes acompañan a aprender">
+<meta property="og:description" content="Clases, cursos y supervisión para psicopedagogas, psicólogos y docentes.">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header class="top band">
-  <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Pamela Rosales, inicio">
-      <svg class="mark" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+
+<header class="cabecera" id="cabecera">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="Pamela Rosales, ir al inicio"><svg class="mark" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
         <defs><clipPath id="mk-clip"><circle cx="24" cy="24" r="21"/></clipPath>
         <linearGradient id="mk-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9d8f"/><stop offset="1" stop-color="#12506b"/></linearGradient></defs>
-        <circle cx="24" cy="24" r="21" fill="var(--card)"/>
+        <circle cx="24" cy="24" r="21" fill="var(--espuma)"/>
         <g clip-path="url(#mk-clip)">
           <text x="23" y="33" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="30" fill="currentColor">P</text>
           <path d="M0 31 C 6 27.5, 11 27.5, 16 31 S 26 34.5, 32 31 S 42 27.5, 48 31 V48 H0Z" fill="url(#mk-sea)" opacity="0.92"/>
@@ -26,79 +35,137 @@
         <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <circle cx="35" cy="14" r="2" fill="none" stroke="#2a9d8f" stroke-width="1.2"/>
         <circle cx="38.5" cy="9" r="1.2" fill="none" stroke="#2a9d8f" stroke-width="1"/>
-      </svg>
-      <span class="wordmark"><span class="wm-name">Pamela Rosales</span><span class="wm-tag">Formación profesional</span></span>
-    </a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="nav" id="nav" aria-label="Principal">
+      </svg><span>Pamela Rosales</span></a>
+    <button class="abrir-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Secciones">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#clases">Clases</a>
       <a href="#cursos">Cursos</a>
       <a href="#reuniones">Reuniones</a>
       <a href="#videos">Videos</a>
-      <a href="#contacto" class="cta">Contacto</a>
+      <a href="#panel" id="enlace-panel" hidden>Administración</a>
+      <a href="#cuenta" id="enlace-cuenta" hidden>Ingresar</a>
+      <a href="#contacto" class="boton">Escribime</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero view" id="inicio" data-depth="0 m" data-name="Inicio">
-    <div class="band hero-top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="depth">Psicopedagoga · Formadora de profesionales</span>
-          <h1>Formación para profesionales que quieren <em>ir más profundo</em></h1>
-          <p class="lead">Clases, cursos y encuentros para psicopedagogas, psicólogos y docentes que acompañan procesos de aprendizaje.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#cursos">Ver cursos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#contacto">Escribime</a>
+
+  <!-- INICIO -->
+  <section class="vista" id="inicio" data-nombre="Inicio" data-final="honda">
+    <div class="inicio-arena">
+      <div class="ancho">
+        <div class="presenta">
+          <p class="firma">Pamela Rosales, psicopedagoga</p>
+          <h1 class="titular">Formación para quienes acompañan a aprender.</h1>
+          <p class="bajada">Clases, cursos y supervisión para psicopedagogas, psicólogos y docentes. Con casos reales, tiempo para preguntar y herramientas que podés usar al día siguiente.</p>
+          <div class="acciones">
+            <a class="boton" href="#cursos">Ver cursos</a>
+            <a class="enlace" href="#sobre-mi">Conocerme</a>
           </div>
-          <dl class="stats">
-            <div><dt class="ph" data-count="15" data-prefix="+">+15</dt><dd>años de experiencia</dd></div>
-            <div><dt data-count="6">6</dt><dd>cursos en 2027</dd></div>
-            <div><dt data-count="12">12</dt><dd>personas máx. por grupo</dd></div>
-          </dl>
-        </div>
-        <div class="hero-visual">
-          <canvas id="seascape" aria-hidden="true"></canvas>
-          <span class="sv-tag">Aprender es bucear</span>
-          <a class="sv-card" href="#reuniones">
-            <span class="fc-date" id="hero-meet-date"><b>06</b><small>Nov</small></span>
-            <span class="sv-text" id="hero-meet-text"><small class="fc-label">Próximo encuentro · gratis</small><strong>El juego como herramienta</strong></span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </div>
       </div>
     </div>
-    <div class="wave-wrap" aria-hidden="true">
-      <svg class="wave w-front" viewBox="0 0 2880 80" preserveAspectRatio="none"><path d="M0 40 C 180 10, 360 10, 540 40 S 900 70, 1080 40 S 1260 10, 1440 40 C 1620 70, 1800 70, 1980 40 S 2340 10, 2520 40 S 2700 70, 2880 40 V80 H0Z" fill="var(--deep)"/></svg>
+
+    <div class="orilla arena-a-bajo en-movimiento" aria-hidden="true">
+      <svg viewBox="0 0 2880 80" preserveAspectRatio="none">
+        <path d="M0 60.1 Q0 60.1 12.0 60.2 Q24 60.3 36.0 59.2 Q48 58.1 60.0 57.1 Q72 56.2 84.0 56.0 Q96 55.8 108.0 55.7 Q120 55.5 132.0 54.9 Q144 54.2 156.0 52.9 Q168 51.7 180.0 50.6 Q192 49.5 204.0 48.6 Q216 47.7 228.0 46.5 Q240 45.2 252.0 43.0 Q264 40.8 276.0 38.0 Q288 35.3 300.0 33.4 Q312 31.6 324.0 31.7 Q336 31.7 348.0 33.4 Q360 35.1 372.0 36.8 Q384 38.6 396.0 39.1 Q408 39.7 420.0 39.1 Q432 38.6 444.0 38.0 Q456 37.5 468.0 37.7 Q480 37.8 492.0 38.5 Q504 39.1 516.0 39.6 Q528 40.1 540.0 40.4 Q552 40.7 564.0 41.4 Q576 42.0 588.0 43.3 Q600 44.6 612.0 45.9 Q624 47.1 636.0 47.2 Q648 47.3 660.0 45.9 Q672 44.6 684.0 42.9 Q696 41.3 708.0 40.9 Q720 40.5 732.0 41.9 Q744 43.3 756.0 45.5 Q768 47.8 780.0 49.4 Q792 51.1 804.0 51.6 Q816 52.2 828.0 52.2 Q840 52.2 852.0 52.4 Q864 52.5 876.0 52.8 Q888 53.0 900.0 52.9 Q912 52.7 924.0 51.9 Q936 51.2 948.0 50.6 Q960 50.0 972.0 50.2 Q984 50.4 996.0 51.0 Q1008 51.7 1020.0 51.5 Q1032 51.3 1044.0 49.2 Q1056 47.2 1068.0 43.8 Q1080 40.3 1092.0 37.1 Q1104 33.9 1116.0 32.2 Q1128 30.5 1140.0 30.3 Q1152 30.1 1164.0 30.3 Q1176 30.5 1188.0 30.5 Q1200 30.4 1212.0 30.3 Q1224 30.2 1236.0 30.7 Q1248 31.1 1260.0 32.1 Q1272 33.1 1284.0 34.1 Q1296 35.1 1308.0 35.6 Q1320 36.2 1332.0 37.0 Q1344 37.8 1356.0 39.8 Q1368 41.8 1380.0 45.2 Q1392 48.6 1404.0 52.2 Q1416 55.8 1428.0 57.9 Q1440 60.1 1452.0 60.2 Q1464 60.3 1476.0 59.2 Q1488 58.1 1500.0 57.1 Q1512 56.2 1524.0 56.0 Q1536 55.8 1548.0 55.7 Q1560 55.5 1572.0 54.9 Q1584 54.2 1596.0 52.9 Q1608 51.7 1620.0 50.6 Q1632 49.5 1644.0 48.6 Q1656 47.7 1668.0 46.5 Q1680 45.2 1692.0 43.0 Q1704 40.8 1716.0 38.0 Q1728 35.3 1740.0 33.4 Q1752 31.6 1764.0 31.7 Q1776 31.7 1788.0 33.4 Q1800 35.1 1812.0 36.8 Q1824 38.6 1836.0 39.1 Q1848 39.7 1860.0 39.1 Q1872 38.6 1884.0 38.0 Q1896 37.5 1908.0 37.7 Q1920 37.8 1932.0 38.5 Q1944 39.1 1956.0 39.6 Q1968 40.1 1980.0 40.4 Q1992 40.7 2004.0 41.4 Q2016 42.0 2028.0 43.3 Q2040 44.6 2052.0 45.9 Q2064 47.1 2076.0 47.2 Q2088 47.3 2100.0 45.9 Q2112 44.6 2124.0 42.9 Q2136 41.3 2148.0 40.9 Q2160 40.5 2172.0 41.9 Q2184 43.3 2196.0 45.5 Q2208 47.8 2220.0 49.4 Q2232 51.1 2244.0 51.6 Q2256 52.2 2268.0 52.2 Q2280 52.2 2292.0 52.4 Q2304 52.5 2316.0 52.8 Q2328 53.0 2340.0 52.9 Q2352 52.7 2364.0 51.9 Q2376 51.2 2388.0 50.6 Q2400 50.0 2412.0 50.2 Q2424 50.4 2436.0 51.0 Q2448 51.7 2460.0 51.5 Q2472 51.3 2484.0 49.2 Q2496 47.2 2508.0 43.8 Q2520 40.3 2532.0 37.1 Q2544 33.9 2556.0 32.2 Q2568 30.5 2580.0 30.3 Q2592 30.1 2604.0 30.3 Q2616 30.5 2628.0 30.5 Q2640 30.4 2652.0 30.3 Q2664 30.2 2676.0 30.7 Q2688 31.1 2700.0 32.1 Q2712 33.1 2724.0 34.1 Q2736 35.1 2748.0 35.6 Q2760 36.2 2772.0 37.0 Q2784 37.8 2796.0 39.8 Q2808 41.8 2820.0 45.2 Q2832 48.6 2844.0 52.2 Q2856 55.8 2868.0 57.9 L2880 60.1 V80 H0 Z" fill="var(--bajo)"/>
+        <path d="M0 64.0 Q0 64.0 12.0 63.1 Q24 62.3 36.0 61.4 Q48 60.5 60.0 60.5 Q72 60.4 84.0 59.6 Q96 58.8 108.0 58.1 Q120 57.4 132.0 57.5 Q144 57.6 156.0 56.7 Q168 55.7 180.0 53.7 Q192 51.6 204.0 50.9 Q216 50.1 228.0 49.7 Q240 49.3 252.0 46.6 Q264 43.9 276.0 40.5 Q288 37.1 300.0 36.0 Q312 34.9 324.0 35.4 Q336 35.8 348.0 36.6 Q360 37.3 372.0 39.1 Q384 40.8 396.0 42.3 Q408 43.7 420.0 42.8 Q432 41.9 444.0 40.6 Q456 39.3 468.0 40.2 Q480 41.0 492.0 42.1 Q504 43.2 516.0 42.8 Q528 42.4 540.0 42.6 Q552 42.9 564.0 44.5 Q576 46.0 588.0 47.0 Q600 48.0 612.0 48.5 Q624 48.9 636.0 49.6 Q648 50.4 660.0 49.5 Q672 48.7 684.0 46.2 Q696 43.7 708.0 43.1 Q720 42.6 732.0 44.9 Q744 47.2 756.0 49.3 Q768 51.3 780.0 52.1 Q792 52.9 804.0 54.1 Q816 55.2 828.0 55.8 Q840 56.4 852.0 55.7 Q864 55.1 876.0 55.1 Q888 55.1 900.0 55.8 Q912 56.5 924.0 55.7 Q936 54.8 948.0 53.3 Q960 51.8 972.0 52.5 Q984 53.2 996.0 54.5 Q1008 55.9 1020.0 54.9 Q1032 53.9 1044.0 51.5 Q1056 49.1 1068.0 46.6 Q1080 44.1 1092.0 40.9 Q1104 37.6 1116.0 35.0 Q1128 32.4 1140.0 32.6 Q1152 32.8 1164.0 33.8 Q1176 34.7 1188.0 34.0 Q1200 33.2 1212.0 32.7 Q1224 32.1 1236.0 33.5 Q1248 34.8 1260.0 35.9 Q1272 37.0 1284.0 37.0 Q1296 37.1 1308.0 37.9 Q1320 38.8 1332.0 40.4 Q1344 41.9 1356.0 43.3 Q1368 44.7 1380.0 47.6 Q1392 50.4 1404.0 54.9 Q1416 59.4 1428.0 61.7 Q1440 64.0 1452.0 63.1 Q1464 62.3 1476.0 61.4 Q1488 60.5 1500.0 60.5 Q1512 60.4 1524.0 59.6 Q1536 58.8 1548.0 58.1 Q1560 57.4 1572.0 57.5 Q1584 57.6 1596.0 56.7 Q1608 55.7 1620.0 53.7 Q1632 51.6 1644.0 50.9 Q1656 50.1 1668.0 49.7 Q1680 49.3 1692.0 46.6 Q1704 43.9 1716.0 40.5 Q1728 37.1 1740.0 36.0 Q1752 34.9 1764.0 35.4 Q1776 35.8 1788.0 36.6 Q1800 37.3 1812.0 39.1 Q1824 40.8 1836.0 42.3 Q1848 43.7 1860.0 42.8 Q1872 41.9 1884.0 40.6 Q1896 39.3 1908.0 40.2 Q1920 41.0 1932.0 42.1 Q1944 43.2 1956.0 42.8 Q1968 42.4 1980.0 42.6 Q1992 42.9 2004.0 44.5 Q2016 46.0 2028.0 47.0 Q2040 48.0 2052.0 48.5 Q2064 48.9 2076.0 49.6 Q2088 50.4 2100.0 49.5 Q2112 48.7 2124.0 46.2 Q2136 43.7 2148.0 43.1 Q2160 42.6 2172.0 44.9 Q2184 47.2 2196.0 49.3 Q2208 51.3 2220.0 52.1 Q2232 52.9 2244.0 54.1 Q2256 55.2 2268.0 55.8 Q2280 56.4 2292.0 55.7 Q2304 55.1 2316.0 55.1 Q2328 55.1 2340.0 55.8 Q2352 56.5 2364.0 55.7 Q2376 54.8 2388.0 53.3 Q2400 51.8 2412.0 52.5 Q2424 53.2 2436.0 54.5 Q2448 55.9 2460.0 54.9 Q2472 53.9 2484.0 51.5 Q2496 49.1 2508.0 46.6 Q2520 44.1 2532.0 40.9 Q2544 37.6 2556.0 35.0 Q2568 32.4 2580.0 32.6 Q2592 32.8 2604.0 33.8 Q2616 34.7 2628.0 34.0 Q2640 33.2 2652.0 32.7 Q2664 32.1 2676.0 33.5 Q2688 34.8 2700.0 35.9 Q2712 37.0 2724.0 37.0 Q2736 37.1 2748.0 37.9 Q2760 38.8 2772.0 40.4 Q2784 41.9 2796.0 43.3 Q2808 44.7 2820.0 47.6 Q2832 50.4 2844.0 54.9 Q2856 59.4 2868.0 61.7 L2880 64.0" fill="none" stroke="var(--espuma)" stroke-width="2" opacity=".6"/>
+        <path d="M0 60.1 Q0 60.1 12.0 60.2 Q24 60.3 36.0 59.2 Q48 58.1 60.0 57.1 Q72 56.2 84.0 56.0 Q96 55.8 108.0 55.7 Q120 55.5 132.0 54.9 Q144 54.2 156.0 52.9 Q168 51.7 180.0 50.6 Q192 49.5 204.0 48.6 Q216 47.7 228.0 46.5 Q240 45.2 252.0 43.0 Q264 40.8 276.0 38.0 Q288 35.3 300.0 33.4 Q312 31.6 324.0 31.7 Q336 31.7 348.0 33.4 Q360 35.1 372.0 36.8 Q384 38.6 396.0 39.1 Q408 39.7 420.0 39.1 Q432 38.6 444.0 38.0 Q456 37.5 468.0 37.7 Q480 37.8 492.0 38.5 Q504 39.1 516.0 39.6 Q528 40.1 540.0 40.4 Q552 40.7 564.0 41.4 Q576 42.0 588.0 43.3 Q600 44.6 612.0 45.9 Q624 47.1 636.0 47.2 Q648 47.3 660.0 45.9 Q672 44.6 684.0 42.9 Q696 41.3 708.0 40.9 Q720 40.5 732.0 41.9 Q744 43.3 756.0 45.5 Q768 47.8 780.0 49.4 Q792 51.1 804.0 51.6 Q816 52.2 828.0 52.2 Q840 52.2 852.0 52.4 Q864 52.5 876.0 52.8 Q888 53.0 900.0 52.9 Q912 52.7 924.0 51.9 Q936 51.2 948.0 50.6 Q960 50.0 972.0 50.2 Q984 50.4 996.0 51.0 Q1008 51.7 1020.0 51.5 Q1032 51.3 1044.0 49.2 Q1056 47.2 1068.0 43.8 Q1080 40.3 1092.0 37.1 Q1104 33.9 1116.0 32.2 Q1128 30.5 1140.0 30.3 Q1152 30.1 1164.0 30.3 Q1176 30.5 1188.0 30.5 Q1200 30.4 1212.0 30.3 Q1224 30.2 1236.0 30.7 Q1248 31.1 1260.0 32.1 Q1272 33.1 1284.0 34.1 Q1296 35.1 1308.0 35.6 Q1320 36.2 1332.0 37.0 Q1344 37.8 1356.0 39.8 Q1368 41.8 1380.0 45.2 Q1392 48.6 1404.0 52.2 Q1416 55.8 1428.0 57.9 Q1440 60.1 1452.0 60.2 Q1464 60.3 1476.0 59.2 Q1488 58.1 1500.0 57.1 Q1512 56.2 1524.0 56.0 Q1536 55.8 1548.0 55.7 Q1560 55.5 1572.0 54.9 Q1584 54.2 1596.0 52.9 Q1608 51.7 1620.0 50.6 Q1632 49.5 1644.0 48.6 Q1656 47.7 1668.0 46.5 Q1680 45.2 1692.0 43.0 Q1704 40.8 1716.0 38.0 Q1728 35.3 1740.0 33.4 Q1752 31.6 1764.0 31.7 Q1776 31.7 1788.0 33.4 Q1800 35.1 1812.0 36.8 Q1824 38.6 1836.0 39.1 Q1848 39.7 1860.0 39.1 Q1872 38.6 1884.0 38.0 Q1896 37.5 1908.0 37.7 Q1920 37.8 1932.0 38.5 Q1944 39.1 1956.0 39.6 Q1968 40.1 1980.0 40.4 Q1992 40.7 2004.0 41.4 Q2016 42.0 2028.0 43.3 Q2040 44.6 2052.0 45.9 Q2064 47.1 2076.0 47.2 Q2088 47.3 2100.0 45.9 Q2112 44.6 2124.0 42.9 Q2136 41.3 2148.0 40.9 Q2160 40.5 2172.0 41.9 Q2184 43.3 2196.0 45.5 Q2208 47.8 2220.0 49.4 Q2232 51.1 2244.0 51.6 Q2256 52.2 2268.0 52.2 Q2280 52.2 2292.0 52.4 Q2304 52.5 2316.0 52.8 Q2328 53.0 2340.0 52.9 Q2352 52.7 2364.0 51.9 Q2376 51.2 2388.0 50.6 Q2400 50.0 2412.0 50.2 Q2424 50.4 2436.0 51.0 Q2448 51.7 2460.0 51.5 Q2472 51.3 2484.0 49.2 Q2496 47.2 2508.0 43.8 Q2520 40.3 2532.0 37.1 Q2544 33.9 2556.0 32.2 Q2568 30.5 2580.0 30.3 Q2592 30.1 2604.0 30.3 Q2616 30.5 2628.0 30.5 Q2640 30.4 2652.0 30.3 Q2664 30.2 2676.0 30.7 Q2688 31.1 2700.0 32.1 Q2712 33.1 2724.0 34.1 Q2736 35.1 2748.0 35.6 Q2760 36.2 2772.0 37.0 Q2784 37.8 2796.0 39.8 Q2808 41.8 2820.0 45.2 Q2832 48.6 2844.0 52.2 Q2856 55.8 2868.0 57.9 L2880 60.1" fill="none" stroke="var(--espuma)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
     </div>
-    <div class="band explore-band">
-      <div class="wrap">
-        <div class="explore-head"><h2>Explorá</h2><span>Todo lo que ofrezco</span></div>
-        <div class="explore">
-        <a class="tile" href="#sobre-mi"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="t-text"><strong>Sobre mí</strong><span>Quién soy y cómo trabajo</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
-        <a class="tile" href="#clases"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="t-text"><strong>Clases</strong><span>Individuales, grupales y para equipos</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
-        <a class="tile" href="#cursos"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg></span><span class="t-text"><strong>Cursos</strong><span>Formaciones de varias semanas</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
-        <a class="tile" href="#reuniones"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M12 17c1-1 2.4-1.5 4-1.5 3 0 5.2 1.5 6 4.5"/></svg></span><span class="t-text"><strong>Reuniones</strong><span>Supervisión y grupos de estudio</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
-        <a class="tile" href="#videos"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z"/></svg></span><span class="t-text"><strong>Videos</strong><span>Cápsulas para tu práctica</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
-        <a class="tile" href="#contacto"><span class="t-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="t-text"><strong>Contacto</strong><span>Escribime y charlamos</span></span><span class="t-arrow" aria-hidden="true">→</span></a>
+
+    <div class="inicio-bajo">
+      <div class="ancho">
+        <h2>Tres maneras de trabajar conmigo</h2>
+        <div class="formas">
+          <article class="forma">
+            <h3><a href="#clases">Clases</a></h3>
+            <p>Encuentros en vivo para trabajar un tema puntual, con casos reales y tiempo para preguntar.</p>
+            <dl class="datos">
+              <div><dt>Formato</dt><dd>Individual o grupal</dd></div>
+              <div><dt>Grupos</dt><dd>Hasta 12 personas</dd></div>
+            </dl>
+          </article>
+          <article class="forma">
+            <h3><a href="#cursos">Cursos</a></h3>
+            <p>Formaciones de varias semanas con material para descargar, clases grabadas y encuentros en vivo.</p>
+            <dl class="datos">
+              <div><dt>En 2027</dt><dd><span id="cantidad-cursos">6</span> cursos</dd></div>
+              <div><dt>Niveles</dt><dd>Inicial a avanzado</dd></div>
+            </dl>
+          </article>
+          <article class="forma">
+            <h3><a href="#reuniones">Supervisión</a></h3>
+            <p>Un espacio para pensar tus casos con alguien que mira desde afuera y te ayuda a ordenar.</p>
+            <dl class="datos">
+              <div><dt>Formato</dt><dd>Individual o en grupo</dd></div>
+              <div><dt>Modalidad</dt><dd>Online y presencial</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="orilla bajo-a-hondo" aria-hidden="true">
+      <svg viewBox="0 0 2880 80" preserveAspectRatio="none">
+        <path d="M0 40.7 Q0 40.7 12.0 40.4 Q24 40.1 36.0 39.9 Q48 39.7 60.0 39.3 Q72 38.9 84.0 38.4 Q96 38.0 108.0 38.0 Q120 37.9 132.0 38.4 Q144 38.9 156.0 39.6 Q168 40.4 180.0 41.0 Q192 41.5 204.0 41.4 Q216 41.3 228.0 40.7 Q240 40.1 252.0 39.5 Q264 38.9 276.0 38.9 Q288 38.9 300.0 39.6 Q312 40.3 324.0 41.3 Q336 42.3 348.0 42.9 Q360 43.5 372.0 43.2 Q384 42.8 396.0 41.6 Q408 40.3 420.0 38.6 Q432 36.9 444.0 35.3 Q456 33.7 468.0 32.4 Q480 31.1 492.0 29.9 Q504 28.7 516.0 27.4 Q528 26.0 540.0 24.6 Q552 23.2 564.0 22.3 Q576 21.4 588.0 21.5 Q600 21.6 612.0 23.0 Q624 24.4 636.0 26.8 Q648 29.1 660.0 31.6 Q672 34.0 684.0 35.8 Q696 37.6 708.0 38.5 Q720 39.3 732.0 39.6 Q744 39.9 756.0 40.1 Q768 40.3 780.0 40.7 Q792 41.1 804.0 41.6 Q816 42.0 828.0 42.0 Q840 42.1 852.0 41.6 Q864 41.1 876.0 40.4 Q888 39.6 900.0 39.0 Q912 38.5 924.0 38.6 Q936 38.7 948.0 39.3 Q960 39.9 972.0 40.5 Q984 41.1 996.0 41.1 Q1008 41.1 1020.0 40.4 Q1032 39.7 1044.0 38.7 Q1056 37.7 1068.0 37.1 Q1080 36.5 1092.0 36.8 Q1104 37.2 1116.0 38.4 Q1128 39.7 1140.0 41.4 Q1152 43.1 1164.0 44.7 Q1176 46.3 1188.0 47.6 Q1200 48.9 1212.0 50.1 Q1224 51.3 1236.0 52.6 Q1248 54.0 1260.0 55.4 Q1272 56.8 1284.0 57.7 Q1296 58.6 1308.0 58.5 Q1320 58.4 1332.0 57.0 Q1344 55.6 1356.0 53.2 Q1368 50.9 1380.0 48.4 Q1392 46.0 1404.0 44.2 Q1416 42.4 1428.0 41.5 Q1440 40.7 1452.0 40.4 Q1464 40.1 1476.0 39.9 Q1488 39.7 1500.0 39.3 Q1512 38.9 1524.0 38.4 Q1536 38.0 1548.0 38.0 Q1560 37.9 1572.0 38.4 Q1584 38.9 1596.0 39.6 Q1608 40.4 1620.0 41.0 Q1632 41.5 1644.0 41.4 Q1656 41.3 1668.0 40.7 Q1680 40.1 1692.0 39.5 Q1704 38.9 1716.0 38.9 Q1728 38.9 1740.0 39.6 Q1752 40.3 1764.0 41.3 Q1776 42.3 1788.0 42.9 Q1800 43.5 1812.0 43.2 Q1824 42.8 1836.0 41.6 Q1848 40.3 1860.0 38.6 Q1872 36.9 1884.0 35.3 Q1896 33.7 1908.0 32.4 Q1920 31.1 1932.0 29.9 Q1944 28.7 1956.0 27.4 Q1968 26.0 1980.0 24.6 Q1992 23.2 2004.0 22.3 Q2016 21.4 2028.0 21.5 Q2040 21.6 2052.0 23.0 Q2064 24.4 2076.0 26.8 Q2088 29.1 2100.0 31.6 Q2112 34.0 2124.0 35.8 Q2136 37.6 2148.0 38.5 Q2160 39.3 2172.0 39.6 Q2184 39.9 2196.0 40.1 Q2208 40.3 2220.0 40.7 Q2232 41.1 2244.0 41.6 Q2256 42.0 2268.0 42.0 Q2280 42.1 2292.0 41.6 Q2304 41.1 2316.0 40.4 Q2328 39.6 2340.0 39.0 Q2352 38.5 2364.0 38.6 Q2376 38.7 2388.0 39.3 Q2400 39.9 2412.0 40.5 Q2424 41.1 2436.0 41.1 Q2448 41.1 2460.0 40.4 Q2472 39.7 2484.0 38.7 Q2496 37.7 2508.0 37.1 Q2520 36.5 2532.0 36.8 Q2544 37.2 2556.0 38.4 Q2568 39.7 2580.0 41.4 Q2592 43.1 2604.0 44.7 Q2616 46.3 2628.0 47.6 Q2640 48.9 2652.0 50.1 Q2664 51.3 2676.0 52.6 Q2688 54.0 2700.0 55.4 Q2712 56.8 2724.0 57.7 Q2736 58.6 2748.0 58.5 Q2760 58.4 2772.0 57.0 Q2784 55.6 2796.0 53.2 Q2808 50.9 2820.0 48.4 Q2832 46.0 2844.0 44.2 Q2856 42.4 2868.0 41.5 L2880 40.7 V80 H0 Z" fill="var(--turquesa)" opacity=".35" transform="translate(0 -10)"/>
+        <path d="M0 40.7 Q0 40.7 12.0 40.4 Q24 40.1 36.0 39.9 Q48 39.7 60.0 39.3 Q72 38.9 84.0 38.4 Q96 38.0 108.0 38.0 Q120 37.9 132.0 38.4 Q144 38.9 156.0 39.6 Q168 40.4 180.0 41.0 Q192 41.5 204.0 41.4 Q216 41.3 228.0 40.7 Q240 40.1 252.0 39.5 Q264 38.9 276.0 38.9 Q288 38.9 300.0 39.6 Q312 40.3 324.0 41.3 Q336 42.3 348.0 42.9 Q360 43.5 372.0 43.2 Q384 42.8 396.0 41.6 Q408 40.3 420.0 38.6 Q432 36.9 444.0 35.3 Q456 33.7 468.0 32.4 Q480 31.1 492.0 29.9 Q504 28.7 516.0 27.4 Q528 26.0 540.0 24.6 Q552 23.2 564.0 22.3 Q576 21.4 588.0 21.5 Q600 21.6 612.0 23.0 Q624 24.4 636.0 26.8 Q648 29.1 660.0 31.6 Q672 34.0 684.0 35.8 Q696 37.6 708.0 38.5 Q720 39.3 732.0 39.6 Q744 39.9 756.0 40.1 Q768 40.3 780.0 40.7 Q792 41.1 804.0 41.6 Q816 42.0 828.0 42.0 Q840 42.1 852.0 41.6 Q864 41.1 876.0 40.4 Q888 39.6 900.0 39.0 Q912 38.5 924.0 38.6 Q936 38.7 948.0 39.3 Q960 39.9 972.0 40.5 Q984 41.1 996.0 41.1 Q1008 41.1 1020.0 40.4 Q1032 39.7 1044.0 38.7 Q1056 37.7 1068.0 37.1 Q1080 36.5 1092.0 36.8 Q1104 37.2 1116.0 38.4 Q1128 39.7 1140.0 41.4 Q1152 43.1 1164.0 44.7 Q1176 46.3 1188.0 47.6 Q1200 48.9 1212.0 50.1 Q1224 51.3 1236.0 52.6 Q1248 54.0 1260.0 55.4 Q1272 56.8 1284.0 57.7 Q1296 58.6 1308.0 58.5 Q1320 58.4 1332.0 57.0 Q1344 55.6 1356.0 53.2 Q1368 50.9 1380.0 48.4 Q1392 46.0 1404.0 44.2 Q1416 42.4 1428.0 41.5 Q1440 40.7 1452.0 40.4 Q1464 40.1 1476.0 39.9 Q1488 39.7 1500.0 39.3 Q1512 38.9 1524.0 38.4 Q1536 38.0 1548.0 38.0 Q1560 37.9 1572.0 38.4 Q1584 38.9 1596.0 39.6 Q1608 40.4 1620.0 41.0 Q1632 41.5 1644.0 41.4 Q1656 41.3 1668.0 40.7 Q1680 40.1 1692.0 39.5 Q1704 38.9 1716.0 38.9 Q1728 38.9 1740.0 39.6 Q1752 40.3 1764.0 41.3 Q1776 42.3 1788.0 42.9 Q1800 43.5 1812.0 43.2 Q1824 42.8 1836.0 41.6 Q1848 40.3 1860.0 38.6 Q1872 36.9 1884.0 35.3 Q1896 33.7 1908.0 32.4 Q1920 31.1 1932.0 29.9 Q1944 28.7 1956.0 27.4 Q1968 26.0 1980.0 24.6 Q1992 23.2 2004.0 22.3 Q2016 21.4 2028.0 21.5 Q2040 21.6 2052.0 23.0 Q2064 24.4 2076.0 26.8 Q2088 29.1 2100.0 31.6 Q2112 34.0 2124.0 35.8 Q2136 37.6 2148.0 38.5 Q2160 39.3 2172.0 39.6 Q2184 39.9 2196.0 40.1 Q2208 40.3 2220.0 40.7 Q2232 41.1 2244.0 41.6 Q2256 42.0 2268.0 42.0 Q2280 42.1 2292.0 41.6 Q2304 41.1 2316.0 40.4 Q2328 39.6 2340.0 39.0 Q2352 38.5 2364.0 38.6 Q2376 38.7 2388.0 39.3 Q2400 39.9 2412.0 40.5 Q2424 41.1 2436.0 41.1 Q2448 41.1 2460.0 40.4 Q2472 39.7 2484.0 38.7 Q2496 37.7 2508.0 37.1 Q2520 36.5 2532.0 36.8 Q2544 37.2 2556.0 38.4 Q2568 39.7 2580.0 41.4 Q2592 43.1 2604.0 44.7 Q2616 46.3 2628.0 47.6 Q2640 48.9 2652.0 50.1 Q2664 51.3 2676.0 52.6 Q2688 54.0 2700.0 55.4 Q2712 56.8 2724.0 57.7 Q2736 58.6 2748.0 58.5 Q2760 58.4 2772.0 57.0 Q2784 55.6 2796.0 53.2 Q2808 50.9 2820.0 48.4 Q2832 46.0 2844.0 44.2 Q2856 42.4 2868.0 41.5 L2880 40.7 V80 H0 Z" fill="var(--hondo)"/>
+      </svg>
+    </div>
+
+    <div class="zona-honda proximo">
+      <div class="ancho">
+        <div id="proximo">
+          <h2>Próximo encuentro abierto</h2>
+          <p class="proximo-fecha">10 dic</p>
+          <p class="proximo-titulo">El juego como herramienta de evaluación</p>
+          <p class="proximo-detalle">Miércoles, 19 h. Online y gratuito.</p>
+          <a class="boton claro" href="#contacto">Reservar mi lugar</a>
+        </div>
+        <div class="despues">
+          <h3>Después</h3>
+          <ol id="despues"></ol>
+          <a class="enlace" href="#reuniones">Ver todos los encuentros</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="about section band view" id="sobre-mi" data-depth="5 m" data-name="Sobre mí">
-    <div class="wrap">
-      <img class="about-photo" src="img/pamela.jpg" alt="Pamela Rosales sonriendo, con gorra">
-      <div class="about-text">
-        <span class="depth">Sobre mí</span>
-        <h2>Hola, soy Pamela</h2>
-        <p>Soy <span class="ph">psicopedagoga y docente</span> con <span class="ph">más de 15 años</span> de experiencia acompañando a niños, adolescentes, familias y equipos escolares. Hoy dedico gran parte de mi trabajo a formar y supervisar a otros profesionales.</p>
-        <p>Creo que aprender se parece mucho a bucear. Hay que bajar despacio, respirar, mirar con atención y confiar en quien te acompaña. Así diseño cada clase y cada curso: con herramientas concretas que puedas llevar a tu consultorio o a tu escuela al día siguiente.</p>
-        <p>Cuando no estoy dando clases, seguramente estoy cerca del mar.</p>
-        <dl class="facts">
-          <div><dt>Formación</dt><dd class="ph">Lic. en Psicopedagogía</dd></div>
+  <!-- SOBRE MÍ -->
+  <section class="vista sobre" id="sobre-mi" data-nombre="Sobre mí" data-final="arena" hidden>
+    <div class="ancho cabeza" style="display:block"><h1>Sobre mí</h1></div>
+    <div class="ancho cuerpo">
+<figure class="retrato arco">
+        <svg viewBox="0 0 340 440" role="img" aria-label="Pamela Rosales">
+          <defs>
+            <clipPath id="arco-2"><path d="M0 440V170A170 170 0 0 1 340 170V440Z"/></clipPath>
+            <filter id="tono-mar-2" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0"/>
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.051 0.114 0.70 0.984"/>
+                <feFuncG type="table" tableValues="0.173 0.408 0.80 0.972"/>
+                <feFuncB type="table" tableValues="0.247 0.525 0.78 0.945"/>
+              </feComponentTransfer>
+            </filter>
+          </defs>
+          <g clip-path="url(#arco-2)">
+            <rect width="340" height="380" fill="var(--hondo)"/>
+            <image href="img/pamela-mar.jpg" x="-20" y="-6" width="380" height="385" preserveAspectRatio="xMidYMin slice" filter="url(#tono-mar-2)"/>
+            <path d="M0 372Q42 356 85 366T170 364T255 358T340 368V440H0Z" fill="var(--arena)"/>
+            <path d="M0 372Q42 356 85 366T170 364T255 358T340 368" fill="none" stroke="var(--espuma)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M0 392Q46 380 92 389T184 386T276 382T340 390" fill="none" stroke="var(--espuma)" stroke-width="1.5" opacity=".6"/>
+          </g>
+        </svg>
+      </figure>
+      <div class="texto">
+        <p>Soy <span class="ph">psicopedagoga y docente</span>. Hace <span class="ph">más de 15 años</span> acompaño a chicos, adolescentes, familias y equipos escolares.</p>
+        <p>Con el tiempo empecé a dedicar buena parte de mi trabajo a otros profesionales: colegas que recién empiezan, equipos que necesitan ordenar su práctica y docentes que buscan herramientas para el aula.</p>
+        <p>Armo cada clase y cada curso pensando en el día siguiente: qué vas a poder hacer distinto en el consultorio o en la escuela. Poca teoría de relleno, muchos casos y tiempo para preguntar.</p>
+        <p>Cuando no estoy dando clases, seguramente estoy en el mar.</p>
+        <dl class="datos">
+          <div><dt>Formación</dt><dd class="ph">Licenciatura en Psicopedagogía</dd></div>
           <div><dt>Especialidad</dt><dd class="ph">Dificultades de aprendizaje</dd></div>
           <div><dt>Modalidad</dt><dd>Online y presencial</dd></div>
         </dl>
@@ -106,161 +173,169 @@
     </div>
   </section>
 
-  <section class="section band view" id="clases" data-depth="10 m" data-name="Clases">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="depth">Clases</span>
-        <h2>Clases en vivo</h2>
-        <p>Encuentros sincrónicos para trabajar un tema puntual en profundidad, con espacio para preguntas y casos reales.</p>
-      </div>
-      <div class="classes-grid">
-        <article class="class-item">
-          <span class="meta">Individual · 60 min</span>
-          <h3>Clase particular</h3>
-          <p>Un tema a elección, a tu ritmo. Ideal para preparar una evaluación, revisar un informe o profundizar una técnica.</p>
+  <!-- CLASES -->
+  <section class="vista" id="clases" data-nombre="Clases" data-final="arena" hidden>
+    <div class="ancho cabeza">
+      <h1>Clases</h1>
+      <p>Encuentros en vivo para trabajar un tema en profundidad. Vos traés las preguntas y los casos; yo, el método y los materiales.</p>
+    </div>
+    <div class="ancho cuerpo">
+      <div class="lista">
+        <article class="fila">
+          <div><h2>Clase particular</h2><p>Un tema a elección y a tu ritmo. Sirve para preparar una evaluación, revisar un informe o aprender una técnica nueva.</p></div>
+          <dl class="datos"><div><dt>Formato</dt><dd>Individual</dd></div><div><dt>Duración</dt><dd>60 minutos</dd></div></dl>
+          <div class="cierre"><a class="enlace" href="#contacto" data-tema="Clases">Consultar</a></div>
         </article>
-        <article class="class-item">
-          <span class="meta">Grupal · 90 min · hasta 12 personas</span>
-          <h3>Clase temática</h3>
-          <p>Cada mes elegimos un eje: lectoescritura, funciones ejecutivas, juego en el consultorio. Teoría breve y mucha práctica.</p>
+        <article class="fila">
+          <div><h2>Clase del mes</h2><p>Cada mes un eje distinto: lectoescritura, funciones ejecutivas, el juego en el consultorio. Un rato de teoría y mucha práctica.</p></div>
+          <dl class="datos"><div><dt>Formato</dt><dd>Grupal, hasta 12</dd></div><div><dt>Duración</dt><dd>90 minutos</dd></div></dl>
+          <div class="cierre"><a class="enlace" href="#contacto" data-tema="Clases">Consultar</a></div>
         </article>
-        <article class="class-item">
-          <span class="meta">Para instituciones · a medida</span>
-          <h3>Capacitación de equipos</h3>
-          <p>Jornadas para escuelas, centros y equipos de orientación, diseñadas según lo que el equipo necesita trabajar.</p>
+        <article class="fila">
+          <div><h2>Capacitación de equipos</h2><p>Jornadas para escuelas, centros y equipos de orientación, armadas según lo que el equipo necesita trabajar.</p></div>
+          <dl class="datos"><div><dt>Formato</dt><dd>Para instituciones</dd></div><div><dt>Duración</dt><dd>A medida</dd></div></dl>
+          <div class="cierre"><a class="enlace" href="#contacto" data-tema="Capacitación para mi equipo">Consultar</a></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="courses section band view" id="cursos" data-depth="18 m" data-name="Cursos">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="depth">Cursos</span>
-        <h2>Cursos y formaciones</h2>
-        <p>Propuestas de varias semanas, con material descargable, clases grabadas y encuentros en vivo. La inscripción online estará disponible muy pronto.</p>
+  <!-- CURSOS -->
+  <section class="vista" id="cursos" data-nombre="Cursos" data-final="arena" hidden>
+    <div class="ancho cabeza">
+      <h1>Cursos</h1>
+      <p>Formaciones de varias semanas con material para descargar, clases grabadas y encuentros en vivo. La inscripción online se abre en los próximos meses.</p>
+    </div>
+    <div class="ancho cuerpo">
+      <div class="filtro" role="group" aria-label="Filtrar cursos por nivel">
+        <button type="button" data-nivel="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-nivel="Inicial" aria-pressed="false">Inicial</button>
+        <button type="button" data-nivel="Intermedio" aria-pressed="false">Intermedio</button>
+        <button type="button" data-nivel="Avanzado" aria-pressed="false">Avanzado</button>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar por nivel">
-        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filter="Inicial" aria-pressed="false">Inicial</button>
-        <button type="button" data-filter="Intermedio" aria-pressed="false">Intermedio</button>
-        <button type="button" data-filter="Avanzado" aria-pressed="false">Avanzado</button>
+      <div class="lista" id="lista-cursos"></div>
+
+      <div class="preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <div>
+          <details><summary>¿Los cursos son en vivo o grabados?</summary><p>Las dos cosas. Las clases teóricas quedan grabadas para que las veas cuando puedas, y cada dos semanas hay un encuentro en vivo para preguntas y casos.</p></details>
+          <details><summary>¿Dan certificado?</summary><p>Sí. Al terminar recibís un certificado de participación con la carga horaria del curso.</p></details>
+          <details><summary>¿Necesito experiencia previa?</summary><p>Para los cursos de nivel inicial, no. Para los intermedios y avanzados conviene tener algo de práctica profesional.</p></details>
+          <details><summary>¿Cómo me inscribo?</summary><p>Por ahora, escribime desde Contacto y te aviso cuando se abra la inscripción del curso que te interesa.</p></details>
+        </div>
       </div>
-      <div class="courses-grid" id="courses-grid"></div>
-      <div class="faq"><h3>Preguntas frecuentes</h3><details><summary>¿Los cursos son en vivo o grabados?<span class="plus" aria-hidden="true"></span></summary><p>Combinan las dos cosas: clases grabadas que mirás cuando quieras y encuentros en vivo para preguntas y casos.</p></details><details><summary>¿Entregan certificado?<span class="plus" aria-hidden="true"></span></summary><p>Sí, al terminar cada curso recibís un certificado de participación con la carga horaria.</p></details><details><summary>¿Necesito experiencia previa?<span class="plus" aria-hidden="true"></span></summary><p>Los cursos de nivel inicial no. Para los intermedios y avanzados conviene tener práctica profesional.</p></details><details><summary>¿Cómo me inscribo?<span class="plus" aria-hidden="true"></span></summary><p>Por ahora escribime desde Contacto y te aviso cuando se abra la inscripción online.</p></details></div>
     </div>
   </section>
 
-  <section class="meetings section band view" id="reuniones" data-depth="25 m" data-name="Reuniones">
-    <div class="wrap">
+  <!-- REUNIONES -->
+  <section class="vista reuniones" id="reuniones" data-nombre="Reuniones" data-final="arena" hidden>
+    <div class="ancho cabeza" style="display:block">
+      <h1>Reuniones y supervisión</h1>
+      <p>Espacios para pensar la práctica con otros. Nadie bucea solo.</p>
+    </div>
+    <div class="ancho cuerpo">
       <div>
-        <div class="section-head" style="margin-bottom:28px">
-          <span class="depth">Reuniones</span>
-          <h2>Reuniones y supervisión</h2>
-          <p>Espacios para pensar la práctica con otros. Nadie bucea solo.</p>
-        </div>
-        <div class="meet-types">
-          <div class="meet">
-            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
-            <div><h3>Supervisión individual</h3><p>Revisamos tus casos juntas, con confidencialidad y una mirada externa que ordena.</p></div>
-          </div>
-          <div class="meet">
-            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M12 17c1-1 2.4-1.5 4-1.5 3 0 5.2 1.5 6 4.5"/></svg></div>
-            <div><h3>Grupo de estudio</h3><p>Un grupo estable que se reúne cada quince días a leer, discutir y compartir experiencias.</p></div>
-          </div>
-          <div class="meet">
-            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-            <div><h3>Encuentros abiertos</h3><p>Charlas gratuitas una vez al mes para conocernos y conversar sobre un tema.</p></div>
-          </div>
-        </div>
+        <div class="tipo"><h2>Supervisión individual</h2><p>Revisamos tus casos con confidencialidad. Traés lo que te preocupa y salimos con próximos pasos claros.</p></div>
+        <div class="tipo"><h2>Grupo de estudio</h2><p>Un grupo estable que se junta cada quince días a leer, discutir casos y compartir lo que funciona.</p></div>
+        <div class="tipo"><h2>Encuentros abiertos</h2><p>Una charla gratuita por mes sobre un tema. Es la mejor forma de conocernos.</p></div>
       </div>
       <div class="agenda">
-        <div class="agenda-head"><h3>Próximos encuentros</h3><span>Fechas de ejemplo</span></div>
-        <ol id="agenda-list">
-          <li><div class="date"><b>06</b><small>Nov</small></div><div><strong>Encuentro abierto: el juego como herramienta</strong><span>Online · 19:00 h · gratuito</span></div></li>
-          <li><div class="date"><b>13</b><small>Nov</small></div><div><strong>Grupo de estudio: funciones ejecutivas</strong><span>Online · 18:30 h · cupo limitado</span></div></li>
-          <li><div class="date"><b>27</b><small>Nov</small></div><div><strong>Supervisión grupal de casos</strong><span>Presencial · <span class="ph">Ciudad</span> · 10:00 h</span></div></li>
-          <li><div class="date"><b>04</b><small>Dic</small></div><div><strong>Cierre de año: preguntas y respuestas</strong><span>Online · 19:00 h · gratuito</span></div></li>
-        </ol>
+        <h2>Próximos encuentros</h2>
+        <p>Fechas de ejemplo</p>
+        <ol id="agenda"></ol>
       </div>
     </div>
   </section>
 
-  <section class="videos section band view" id="videos" data-depth="30 m" data-name="Videos">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="depth">Videos</span>
-        <h2>Videos y recursos</h2>
-        <p>Cápsulas breves con ideas para aplicar en tu práctica. Se publicarán en <span class="ph">YouTube / Instagram</span>.</p>
-      </div>
-      <div class="video-grid" id="video-grid">
-        <a class="video video-feature" href="#videos">
-          <div class="thumb"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#12324a"/></svg></span><span class="dur">18:42</span></div>
-          <h3>Cómo armar una primera entrevista psicopedagógica</h3>
-          <p>Preguntas clave, qué observar y cómo registrar sin perder el vínculo.</p>
-        </a>
-        <div class="video-list">
-          <a class="video small" href="#videos">
-            <div class="thumb"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#12324a"/></svg></span><span class="dur">07:15</span></div>
-            <div><h3>Tres juegos para trabajar atención</h3><p>Con materiales simples.</p></div>
-          </a>
-          <a class="video small" href="#videos">
-            <div class="thumb"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#12324a"/></svg></span><span class="dur">11:03</span></div>
-            <div><h3>Escribir informes claros para la escuela</h3><p>Estructura y ejemplos.</p></div>
-          </a>
-          <a class="video small" href="#videos">
-            <div class="thumb"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#12324a"/></svg></span><span class="dur">09:30</span></div>
-            <div><h3>Hablar con las familias</h3><p>Devoluciones que acompañan.</p></div>
-          </a>
-        </div>
-      </div>
+  <!-- VIDEOS -->
+  <section class="vista zona-honda" id="videos" data-nombre="Videos" data-final="honda" hidden>
+    <div class="ancho cabeza">
+      <h1>Videos</h1>
+      <p>Cápsulas cortas con ideas para usar en tu práctica. Se publican en <span class="ph">YouTube e Instagram</span>.</p>
+    </div>
+    <div class="ancho cuerpo">
+      <div class="videos-grilla" id="videos-grilla"></div>
     </div>
   </section>
 
-  <section class="contact section band view" id="contacto" data-depth="40 m" data-name="Contacto">
-    <div class="wrap">
-      <div class="contact-intro">
-        <span class="depth">Contacto</span>
-        <h2>Escribime</h2>
-        <p>Contame qué te interesa: una clase, un curso, supervisión o una capacitación para tu equipo. Respondo en un plazo de 48 horas.</p>
-        <div class="channels">
-          <div class="channel"><div><small>Email</small><span id="c-mail">contacto@pamelarosales.com</span></div><button class="copy" type="button" data-copy="c-mail">Copiar</button></div>
-          <div class="channel"><div><small>WhatsApp</small><span id="c-wa">+54 9 11 0000 0000</span></div><button class="copy" type="button" data-copy="c-wa">Copiar</button></div>
-          <div class="channel"><div><small>Instagram</small><span id="c-ig">@pamelarosales.psp</span></div><button class="copy" type="button" data-copy="c-ig">Copiar</button></div>
+  <!-- CONTACTO -->
+  <section class="vista zona-honda contacto" id="contacto" data-nombre="Contacto" data-final="honda" hidden>
+    <div class="ancho cabeza" style="display:block">
+      <h1>Escribime</h1>
+      <p>Contame qué estás buscando: una clase, un curso, supervisión o una capacitación para tu equipo. Te respondo en menos de 48 horas.</p>
+    </div>
+    <div class="ancho cuerpo">
+      <dl class="canales">
+        <div class="canal"><div><dt>Email</dt><dd id="c-email">contacto@pamelarosales.com</dd></div><button class="copiar" type="button" data-copiar="c-email">Copiar</button></div>
+        <div class="canal"><div><dt>WhatsApp</dt><dd id="c-whatsapp">+54 9 11 0000 0000</dd></div><button class="copiar" type="button" data-copiar="c-whatsapp">Copiar</button></div>
+        <div class="canal"><div><dt>Instagram</dt><dd id="c-instagram">@pamelarosales.psp</dd></div><button class="copiar" type="button" data-copiar="c-instagram">Copiar</button></div>
+      </dl>
+      <form id="formulario" novalidate>
+        <div class="par">
+          <label for="f-nombre">Nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
         </div>
-      </div>
-      <form id="contact-form" novalidate>
-        <div class="row2">
-          <label for="f-name">Nombre<input id="f-name" name="name" required autocomplete="name"></label>
-          <label for="f-mail">Email<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
+        <div class="par">
+          <label for="f-profesion">Profesión
+            <select id="f-profesion" name="profesion"><option>Psicopedagoga/o</option><option>Psicóloga/o</option><option>Docente</option><option>Institución</option><option>Otra</option></select>
+          </label>
+          <label for="f-tema">Me interesa
+            <select id="f-tema" name="tema"><option>Clases</option><option>Cursos</option><option>Supervisión o reuniones</option><option>Capacitación para mi equipo</option></select>
+          </label>
         </div>
-        <label for="f-role">Profesión
-          <select id="f-role" name="role">
-            <option>Psicopedagoga/o</option><option>Psicóloga/o</option><option>Docente</option><option>Institución</option><option>Otro</option>
-          </select>
-        </label>
-        <label for="f-topic">Me interesa
-          <select id="f-topic" name="topic">
-            <option>Clases</option><option>Cursos</option><option>Supervisión / reuniones</option><option>Capacitación para mi equipo</option>
-          </select>
-        </label>
-        <label for="f-msg">Mensaje<textarea id="f-msg" name="message" placeholder="Contame un poco sobre vos y lo que buscás"></textarea></label>
-        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
-        <p class="form-note" id="form-note" role="status"></p>
+        <label for="f-mensaje">Mensaje<textarea id="f-mensaje" name="mensaje" placeholder="Contame un poco sobre vos y lo que buscás"></textarea></label>
+        <button class="boton claro" type="submit">Preparar mensaje</button>
+        <p class="aviso" id="aviso" role="status"></p>
+        <div class="mensaje-listo" id="mensaje-listo" hidden>
+          <p class="mensaje-texto" id="mensaje-texto"></p>
+          <div class="acciones">
+            <a class="boton claro" id="enviar-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <a class="boton borde" id="enviar-mail" href="#">Enviar por email</a>
+            <button class="enlace" type="button" id="copiar-mensaje">Copiar mensaje</button>
+          </div>
+        </div>
       </form>
     </div>
   </section>
+  <!-- CUENTA -->
+  <section class="vista zona-honda cuenta" id="cuenta" data-nombre="Mi cuenta" data-final="honda" data-aparte hidden>
+    <div class="ancho cabeza" style="display:block">
+      <h1 id="cuenta-titulo">Tu cuenta</h1>
+      <p id="cuenta-bajada">Con una cuenta podés reservar lugar en los encuentros y recibir aviso cuando abran los cursos que te interesan.</p>
+    </div>
+    <div class="ancho cuerpo" id="cuenta-cuerpo"></div>
+  </section>
+
+  <!-- ADMINISTRACIÓN -->
+  <section class="vista panel" id="panel" data-nombre="Administración" data-final="arena" data-aparte hidden>
+    <div class="ancho cabeza" style="display:block">
+      <h1>Administración</h1>
+      <p>Lo que cambies acá se ve en la página apenas lo guardás.</p>
+    </div>
+    <div class="ancho cuerpo" id="panel-cuerpo"></div>
+  </section>
 </main>
 
-<footer class="band">
-  <div class="wrap">
-    <span>© 2026 Pamela Rosales · Formación para profesionales del aprendizaje</span>
-    <span class="mono">Vista previa · lo resaltado en coral es texto de ejemplo</span>
+<div class="orilla a-hondo" aria-hidden="true">
+  <svg viewBox="0 0 2880 80" preserveAspectRatio="none">
+    <path d="M0 40.7 Q0 40.7 12.0 40.4 Q24 40.1 36.0 39.9 Q48 39.7 60.0 39.3 Q72 38.9 84.0 38.4 Q96 38.0 108.0 38.0 Q120 37.9 132.0 38.4 Q144 38.9 156.0 39.6 Q168 40.4 180.0 41.0 Q192 41.5 204.0 41.4 Q216 41.3 228.0 40.7 Q240 40.1 252.0 39.5 Q264 38.9 276.0 38.9 Q288 38.9 300.0 39.6 Q312 40.3 324.0 41.3 Q336 42.3 348.0 42.9 Q360 43.5 372.0 43.2 Q384 42.8 396.0 41.6 Q408 40.3 420.0 38.6 Q432 36.9 444.0 35.3 Q456 33.7 468.0 32.4 Q480 31.1 492.0 29.9 Q504 28.7 516.0 27.4 Q528 26.0 540.0 24.6 Q552 23.2 564.0 22.3 Q576 21.4 588.0 21.5 Q600 21.6 612.0 23.0 Q624 24.4 636.0 26.8 Q648 29.1 660.0 31.6 Q672 34.0 684.0 35.8 Q696 37.6 708.0 38.5 Q720 39.3 732.0 39.6 Q744 39.9 756.0 40.1 Q768 40.3 780.0 40.7 Q792 41.1 804.0 41.6 Q816 42.0 828.0 42.0 Q840 42.1 852.0 41.6 Q864 41.1 876.0 40.4 Q888 39.6 900.0 39.0 Q912 38.5 924.0 38.6 Q936 38.7 948.0 39.3 Q960 39.9 972.0 40.5 Q984 41.1 996.0 41.1 Q1008 41.1 1020.0 40.4 Q1032 39.7 1044.0 38.7 Q1056 37.7 1068.0 37.1 Q1080 36.5 1092.0 36.8 Q1104 37.2 1116.0 38.4 Q1128 39.7 1140.0 41.4 Q1152 43.1 1164.0 44.7 Q1176 46.3 1188.0 47.6 Q1200 48.9 1212.0 50.1 Q1224 51.3 1236.0 52.6 Q1248 54.0 1260.0 55.4 Q1272 56.8 1284.0 57.7 Q1296 58.6 1308.0 58.5 Q1320 58.4 1332.0 57.0 Q1344 55.6 1356.0 53.2 Q1368 50.9 1380.0 48.4 Q1392 46.0 1404.0 44.2 Q1416 42.4 1428.0 41.5 Q1440 40.7 1452.0 40.4 Q1464 40.1 1476.0 39.9 Q1488 39.7 1500.0 39.3 Q1512 38.9 1524.0 38.4 Q1536 38.0 1548.0 38.0 Q1560 37.9 1572.0 38.4 Q1584 38.9 1596.0 39.6 Q1608 40.4 1620.0 41.0 Q1632 41.5 1644.0 41.4 Q1656 41.3 1668.0 40.7 Q1680 40.1 1692.0 39.5 Q1704 38.9 1716.0 38.9 Q1728 38.9 1740.0 39.6 Q1752 40.3 1764.0 41.3 Q1776 42.3 1788.0 42.9 Q1800 43.5 1812.0 43.2 Q1824 42.8 1836.0 41.6 Q1848 40.3 1860.0 38.6 Q1872 36.9 1884.0 35.3 Q1896 33.7 1908.0 32.4 Q1920 31.1 1932.0 29.9 Q1944 28.7 1956.0 27.4 Q1968 26.0 1980.0 24.6 Q1992 23.2 2004.0 22.3 Q2016 21.4 2028.0 21.5 Q2040 21.6 2052.0 23.0 Q2064 24.4 2076.0 26.8 Q2088 29.1 2100.0 31.6 Q2112 34.0 2124.0 35.8 Q2136 37.6 2148.0 38.5 Q2160 39.3 2172.0 39.6 Q2184 39.9 2196.0 40.1 Q2208 40.3 2220.0 40.7 Q2232 41.1 2244.0 41.6 Q2256 42.0 2268.0 42.0 Q2280 42.1 2292.0 41.6 Q2304 41.1 2316.0 40.4 Q2328 39.6 2340.0 39.0 Q2352 38.5 2364.0 38.6 Q2376 38.7 2388.0 39.3 Q2400 39.9 2412.0 40.5 Q2424 41.1 2436.0 41.1 Q2448 41.1 2460.0 40.4 Q2472 39.7 2484.0 38.7 Q2496 37.7 2508.0 37.1 Q2520 36.5 2532.0 36.8 Q2544 37.2 2556.0 38.4 Q2568 39.7 2580.0 41.4 Q2592 43.1 2604.0 44.7 Q2616 46.3 2628.0 47.6 Q2640 48.9 2652.0 50.1 Q2664 51.3 2676.0 52.6 Q2688 54.0 2700.0 55.4 Q2712 56.8 2724.0 57.7 Q2736 58.6 2748.0 58.5 Q2760 58.4 2772.0 57.0 Q2784 55.6 2796.0 53.2 Q2808 50.9 2820.0 48.4 Q2832 46.0 2844.0 44.2 Q2856 42.4 2868.0 41.5 L2880 40.7 V80 H0 Z" fill="var(--turquesa)" opacity=".35" transform="translate(0 -10)"/>
+    <path d="M0 40.7 Q0 40.7 12.0 40.4 Q24 40.1 36.0 39.9 Q48 39.7 60.0 39.3 Q72 38.9 84.0 38.4 Q96 38.0 108.0 38.0 Q120 37.9 132.0 38.4 Q144 38.9 156.0 39.6 Q168 40.4 180.0 41.0 Q192 41.5 204.0 41.4 Q216 41.3 228.0 40.7 Q240 40.1 252.0 39.5 Q264 38.9 276.0 38.9 Q288 38.9 300.0 39.6 Q312 40.3 324.0 41.3 Q336 42.3 348.0 42.9 Q360 43.5 372.0 43.2 Q384 42.8 396.0 41.6 Q408 40.3 420.0 38.6 Q432 36.9 444.0 35.3 Q456 33.7 468.0 32.4 Q480 31.1 492.0 29.9 Q504 28.7 516.0 27.4 Q528 26.0 540.0 24.6 Q552 23.2 564.0 22.3 Q576 21.4 588.0 21.5 Q600 21.6 612.0 23.0 Q624 24.4 636.0 26.8 Q648 29.1 660.0 31.6 Q672 34.0 684.0 35.8 Q696 37.6 708.0 38.5 Q720 39.3 732.0 39.6 Q744 39.9 756.0 40.1 Q768 40.3 780.0 40.7 Q792 41.1 804.0 41.6 Q816 42.0 828.0 42.0 Q840 42.1 852.0 41.6 Q864 41.1 876.0 40.4 Q888 39.6 900.0 39.0 Q912 38.5 924.0 38.6 Q936 38.7 948.0 39.3 Q960 39.9 972.0 40.5 Q984 41.1 996.0 41.1 Q1008 41.1 1020.0 40.4 Q1032 39.7 1044.0 38.7 Q1056 37.7 1068.0 37.1 Q1080 36.5 1092.0 36.8 Q1104 37.2 1116.0 38.4 Q1128 39.7 1140.0 41.4 Q1152 43.1 1164.0 44.7 Q1176 46.3 1188.0 47.6 Q1200 48.9 1212.0 50.1 Q1224 51.3 1236.0 52.6 Q1248 54.0 1260.0 55.4 Q1272 56.8 1284.0 57.7 Q1296 58.6 1308.0 58.5 Q1320 58.4 1332.0 57.0 Q1344 55.6 1356.0 53.2 Q1368 50.9 1380.0 48.4 Q1392 46.0 1404.0 44.2 Q1416 42.4 1428.0 41.5 Q1440 40.7 1452.0 40.4 Q1464 40.1 1476.0 39.9 Q1488 39.7 1500.0 39.3 Q1512 38.9 1524.0 38.4 Q1536 38.0 1548.0 38.0 Q1560 37.9 1572.0 38.4 Q1584 38.9 1596.0 39.6 Q1608 40.4 1620.0 41.0 Q1632 41.5 1644.0 41.4 Q1656 41.3 1668.0 40.7 Q1680 40.1 1692.0 39.5 Q1704 38.9 1716.0 38.9 Q1728 38.9 1740.0 39.6 Q1752 40.3 1764.0 41.3 Q1776 42.3 1788.0 42.9 Q1800 43.5 1812.0 43.2 Q1824 42.8 1836.0 41.6 Q1848 40.3 1860.0 38.6 Q1872 36.9 1884.0 35.3 Q1896 33.7 1908.0 32.4 Q1920 31.1 1932.0 29.9 Q1944 28.7 1956.0 27.4 Q1968 26.0 1980.0 24.6 Q1992 23.2 2004.0 22.3 Q2016 21.4 2028.0 21.5 Q2040 21.6 2052.0 23.0 Q2064 24.4 2076.0 26.8 Q2088 29.1 2100.0 31.6 Q2112 34.0 2124.0 35.8 Q2136 37.6 2148.0 38.5 Q2160 39.3 2172.0 39.6 Q2184 39.9 2196.0 40.1 Q2208 40.3 2220.0 40.7 Q2232 41.1 2244.0 41.6 Q2256 42.0 2268.0 42.0 Q2280 42.1 2292.0 41.6 Q2304 41.1 2316.0 40.4 Q2328 39.6 2340.0 39.0 Q2352 38.5 2364.0 38.6 Q2376 38.7 2388.0 39.3 Q2400 39.9 2412.0 40.5 Q2424 41.1 2436.0 41.1 Q2448 41.1 2460.0 40.4 Q2472 39.7 2484.0 38.7 Q2496 37.7 2508.0 37.1 Q2520 36.5 2532.0 36.8 Q2544 37.2 2556.0 38.4 Q2568 39.7 2580.0 41.4 Q2592 43.1 2604.0 44.7 Q2616 46.3 2628.0 47.6 Q2640 48.9 2652.0 50.1 Q2664 51.3 2676.0 52.6 Q2688 54.0 2700.0 55.4 Q2712 56.8 2724.0 57.7 Q2736 58.6 2748.0 58.5 Q2760 58.4 2772.0 57.0 Q2784 55.6 2796.0 53.2 Q2808 50.9 2820.0 48.4 Q2832 46.0 2844.0 44.2 Q2856 42.4 2868.0 41.5 L2880 40.7 V80 H0 Z" fill="var(--hondo)"/>
+  </svg>
+</div>
+<footer class="zona-honda pie">
+  <div class="ancho">
+    <span>© <span id="anio">2026</span> Pamela Rosales. <span class="ph">Lo resaltado es texto de ejemplo.</span></span>
+    <nav aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a><a href="#clases">Clases</a><a href="#cursos">Cursos</a><a href="#reuniones">Reuniones</a><a href="#videos">Videos</a><a href="#contacto">Contacto</a>
+    </nav>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5491100000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="wa-label">¿Hablamos?</span></a>
-<nav class="tabbar" aria-label="Accesos rápidos"><a href="#inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></a><a href="#clases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Clases</span></a><a href="#cursos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Cursos</span></a><a href="#reuniones"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M12 17c1-1 2.4-1.5 4-1.5 3 0 5.2 1.5 6 4.5"/></svg><span>Reuniones</span></a><a href="#contacto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span></a></nav>
-<script src="js/main.js?v=4"></script>
+<a class="whatsapp" id="whatsapp" href="https://wa.me/5491100000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cuenta.js"></script>
 </body>
 </html>

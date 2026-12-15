@@ -1,0 +1,36 @@
+rules_version = '2';
+// Reglas de seguridad para Firestore. Copialas en Firebase > Firestore Database > Reglas.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function conCuenta() { return request.auth != null; }
+    function esAdmin() {
+      return conCuenta()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    // Contenido público: lo lee cualquiera, solo administración lo cambia.
+    match /cursos/{id}     { allow read: if true; allow write: if esAdmin(); }
+    match /encuentros/{id} { allow read: if true; allow write: if esAdmin(); }
+    match /videos/{id}     { allow read: if true; allow write: if esAdmin(); }
+    match /ajustes/{id}    { allow read: if true; allow write: if esAdmin(); }
+
+    // Perfiles: cada persona ve y edita el suyo, pero no puede darse administración.
+    match /usuarios/{uid} {
+      allow read: if conCuenta() && (request.auth.uid == uid || esAdmin());
+      allow create: if conCuenta() && request.auth.uid == uid
+        && request.resource.data.rol == 'interesado';
+      allow update: if esAdmin()
+        || (conCuenta() && request.auth.uid == uid
+            && request.resource.data.rol == resource.data.rol);
+      allow delete: if esAdmin();
+    }
+
+    // Reservas de lugar en los encuentros.
+    match /reservas/{id} {
+      allow read: if conCuenta() && (resource.data.uid == request.auth.uid || esAdmin());
+      allow create: if conCuenta() && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.encuentroId;
+      allow delete: if conCuenta() && (resource.data.uid == request.auth.uid || esAdmin());
+    }
+  }
+}

@@ -1,28 +1,31 @@
 [
   {
-    "dia": "06",
-    "mes": "Nov",
-    "titulo": "Encuentro abierto: el juego como herramienta",
-    "detalle": "Online · 19:00 h · gratuito",
-    "tarjetaInicio": "El juego como herramienta",
-    "etiqueta": "Próximo encuentro · gratis"
+    "titulo": "El juego como herramienta de evaluación",
+    "fecha": "2026-12-10",
+    "hora": "19 h",
+    "modalidad": "Online",
+    "costo": "Gratuito"
   },
   {
-    "dia": "13",
-    "mes": "Nov",
     "titulo": "Grupo de estudio: funciones ejecutivas",
-    "detalle": "Online · 18:30 h · cupo limitado"
+    "fecha": "2026-12-17",
+    "hora": "18:30 h",
+    "modalidad": "Online",
+    "costo": "Cupo limitado"
   },
   {
-    "dia": "27",
-    "mes": "Nov",
     "titulo": "Supervisión grupal de casos",
-    "detalle": "Presencial · Ciudad · 10:00 h"
+    "fecha": "2027-02-06",
+    "hora": "10 h",
+    "modalidad": "Presencial",
+    "lugar": "Ciudad",
+    "costo": "Con inscripción"
   },
   {
-    "dia": "04",
-    "mes": "Dic",
-    "titulo": "Cierre de año: preguntas y respuestas",
-    "detalle": "Online · 19:00 h · gratuito"
+    "titulo": "Lectoescritura: preguntas y casos",
+    "fecha": "2027-03-03",
+    "hora": "19 h",
+    "modalidad": "Online",
+    "costo": "Gratuito"
   }
 ]
