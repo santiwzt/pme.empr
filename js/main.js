@@ -216,18 +216,17 @@ function cargarContenido() {
 
   /* ---------- Videos ---------- */
   getJSON("data/videos.json").then(vs => {
-    $("#videos-grilla").innerHTML = vs.map(v => {
-      const tag = v.url ? `a href="${esc(v.url)}" target="_blank" rel="noopener"` : "div";
-      const cierre = v.url ? "a" : "div";
-      return `<article class="video">
-        <${tag} class="pantalla"${v.url ? ` aria-label="Ver ${esc(v.titulo)}"` : ""}>
+    videos = vs;
+    $("#videos-grilla").innerHTML = vs.map((v, i) => `<article class="video">
+        <button class="pantalla" type="button" data-video="${i}" aria-label="Ver ${esc(v.titulo)}">
+          <span class="portada" aria-hidden="true"><svg viewBox="0 0 64 64">${ILUSTRACIONES[v.tema] || ""}</svg></span>
+          <span class="categoria">${esc(v.categoria || "Video")}</span>
           <span class="reproducir" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
           <span class="duracion">${esc(v.duracion)}</span>
-        </${cierre}>
+        </button>
         <h2>${esc(v.titulo)}</h2>
-        <p>${esc(v.desc)}${v.url ? "" : " Disponible pronto."}</p>
-      </article>`;
-    }).join("");
+        <p>${esc(v.desc)}</p>
+      </article>`).join("");
   }).catch(() => errorCarga($("#videos-grilla"), "los videos"));
 
   /* ---------- Contacto ---------- */
@@ -239,9 +238,49 @@ function cargarContenido() {
       $("#whatsapp").href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "");
     }
     if (c.instagram) $("#c-instagram").textContent = c.instagram;
+    const sala = $("#entrar-sala");
+    if (sala && /^https:\/\//.test(c.sala || "")) {
+      sala.href = c.sala; sala.hidden = false;
+      $("#sala-nota").textContent = "El link se abre en otra pestaña. Si te pide permiso para la cámara y el micrófono, aceptalo.";
+    }
   }).catch(() => {});
 }
 let contacto = {};
+let videos = [];
+
+/* ---------- Reproductor de videos ---------- */
+const rep = $("#reproductor");
+function idYouTube(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? m[1] : "";
+}
+function abrirVideo(v) {
+  $("#rep-titulo").textContent = v.titulo;
+  $("#rep-categoria").textContent = (v.categoria || "Video") + " · " + v.duracion;
+  $("#rep-desc").textContent = v.desc;
+  const yt = idYouTube(v.url);
+  $("#rep-pantalla").innerHTML = yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}?autoplay=1&rel=0" title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : `<div class="rep-ejemplo">
+        <span class="portada" aria-hidden="true"><svg viewBox="0 0 64 64">${ILUSTRACIONES[v.tema] || ""}</svg></span>
+        <div class="rep-barra" aria-hidden="true"><span class="rep-play"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="rep-progreso"><i></i></span><span>00:00 / ${esc(v.duracion)}</span></div>
+        <p class="rep-aviso">Video de ejemplo. Cuando Pamela cargue el link de YouTube, acá se reproduce el video real.</p>
+      </div>`;
+  if (rep.showModal) rep.showModal(); else rep.setAttribute("open", "");
+}
+function cerrarVideo() {
+  $("#rep-pantalla").innerHTML = "";
+  if (rep.close) rep.close(); else rep.removeAttribute("open");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-video]");
+  if (b) { const v = videos[Number(b.dataset.video)]; if (v) abrirVideo(v); }
+});
+if (rep) {
+  $("#rep-cerrar").addEventListener("click", cerrarVideo);
+  rep.addEventListener("click", e => { if (e.target === rep) cerrarVideo(); });
+  rep.addEventListener("close", () => { $("#rep-pantalla").innerHTML = ""; });
+}
 window.Sitio = { mostrar, cargarContenido, encuentros: [], partes, detalle, esc };
 (window.Datos ? window.Datos.listo.catch(() => {}) : Promise.resolve()).then(cargarContenido);
 

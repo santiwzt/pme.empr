@@ -1,26 +1,50 @@
 [
   {
-    "titulo": "Cómo armar una primera entrevista psicopedagógica",
+    "titulo": "Cómo armar una primera entrevista",
     "desc": "Preguntas clave, qué observar y cómo registrar sin perder el vínculo.",
-    "duracion": "18:42",
+    "duracion": "12:40",
+    "tema": "evaluacion",
+    "categoria": "Evaluación",
     "url": ""
   },
   {
-    "titulo": "Tres juegos para trabajar atención",
-    "desc": "Con materiales simples.",
+    "titulo": "Tres juegos para trabajar la atención",
+    "desc": "Actividades simples con materiales que ya tenés en el consultorio.",
     "duracion": "07:15",
+    "tema": "juego",
+    "categoria": "El juego",
     "url": ""
   },
   {
-    "titulo": "Escribir informes claros para la escuela",
-    "desc": "Estructura y ejemplos.",
-    "duracion": "11:03",
+    "titulo": "Escribir un informe claro para la escuela",
+    "desc": "Una estructura sencilla y ejemplos de cómo contar lo observado.",
+    "duracion": "10:05",
+    "tema": "evaluacion",
+    "categoria": "Informes",
     "url": ""
   },
   {
-    "titulo": "Hablar con las familias",
-    "desc": "Devoluciones que acompañan.",
-    "duracion": "09:30",
+    "titulo": "Primeras señales en lectoescritura",
+    "desc": "Qué mirar en los primeros años y cuándo conviene consultar.",
+    "duracion": "08:30",
+    "tema": "lectoescritura",
+    "categoria": "Lectoescritura",
+    "url": ""
+  },
+  {
+    "titulo": "Funciones ejecutivas en cinco minutos",
+    "desc": "Atención, memoria de trabajo y planificación, explicadas con ejemplos del aula.",
+    "duracion": "05:20",
+    "tema": "ejecutivas",
+    "categoria": "Funciones ejecutivas",
+    "url": ""
+  },
+  {
+    "titulo": "Cómo dar una devolución a las familias",
+    "desc": "Ordenar la información y acompañar las preguntas que aparecen.",
+    "duracion": "09:45",
+    "tema": "familias",
+    "categoria": "Familias",
     "url": ""
   }
 ]
