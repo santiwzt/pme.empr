@@ -236,7 +236,7 @@ const ESQUEMAS = {
     campos: [
       { k: "titulo", l: "Título", req: true },
       { k: "desc", l: "Descripción corta", t: "textarea" },
-      { k: "url", l: "Link de YouTube", t: "url", ph: "https://youtu.be/..." },
+      { k: "url", l: "Link de YouTube", t: "url", ph: "https://youtu.be/..." }, { k: "categoria", l: "Categoría", ph: "Evaluación" },
       { k: "duracion", l: "Duración", ph: "12:30" },
       { k: "orden", l: "Orden en la lista", t: "number" }
     ],
@@ -327,13 +327,14 @@ function pintarContacto(cont) {
         <label>Email<input id="k-email" type="email" value="${esc(c.email || "")}"></label>
         <label>WhatsApp<input id="k-whatsapp" value="${esc(c.whatsapp || "")}" placeholder="+54 9 11 0000 0000"></label>
         <label>Instagram<input id="k-instagram" value="${esc(c.instagram || "")}" placeholder="@usuario"></label>
+        <label>Link de la sala para encuentros en vivo<input id="k-sala" type="url" value="${esc(c.sala || "")}" placeholder="https://meet.google.com/..."></label>
       </div>
       <div class="acciones"><button class="boton" type="submit">Guardar</button></div>
       <p class="aviso" role="status"></p></form>`;
     const f = $("form", cont), aviso = $(".aviso", f);
     f.addEventListener("submit", e => {
       e.preventDefault();
-      D.guardar("contacto", "contacto", { email: $("#k-email").value.trim(), whatsapp: $("#k-whatsapp").value.trim(), instagram: $("#k-instagram").value.trim() })
+      D.guardar("contacto", "contacto", { email: $("#k-email").value.trim(), whatsapp: $("#k-whatsapp").value.trim(), instagram: $("#k-instagram").value.trim(), sala: $("#k-sala").value.trim() })
         .then(() => { avisar(aviso, "Guardado."); S.cargarContenido(); }, err => avisar(aviso, mensajeError(err), "error"));
     });
   });
